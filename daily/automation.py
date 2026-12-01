@@ -22,7 +22,7 @@ from daily.transform.silver_rfm import transform_rfm_silver
 from daily.transform.silver_tl import transform_tl_silver
 from daily.transform.gold_logistics_summary import transform_gold_logistics
 
-from core.motherduck import upload_df_to_motherduck
+from core.motherduck import upload_df_to_motherduck, dedupe_po_processed
 
 # Load environment variables
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -362,6 +362,14 @@ def main():
                         except Exception as e:
                             print(f"CRITICAL ERROR: MotherDuck sync task failed: {e}")
                             sys.exit(1) # Stop immediately if serving DB sync fails
+
+                # --- POST-LOAD: remove duplicate uuid from po_processed ---
+                # Non-fatal: the data is already loaded, this is cleanup.
+                if processed_po_df is not None:
+                    try:
+                        dedupe_po_processed("po_processed")
+                    except Exception as e:
+                        print(f"WARNING: MotherDuck dedupe failed: {e}")
             except Exception as e:
                 print(f"MotherDuck Sync encountered an error: {e}")
         else:

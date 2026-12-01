@@ -54,3 +54,52 @@ def upload_df_to_motherduck(df, table_name):
         load_dataframe_to_motherduck(con, df, table_name)
     finally:
         con.close()
+
+
+def dedupe_po_processed(table_name: str = "po_processed") -> int:
+    """
+    Post-load cleanup: removes duplicate uuid rows from the MotherDuck table,
+    keeping one row per uuid. Opens its own connection, like upload_df_to_motherduck.
+    """
+    token = os.getenv("MD_TOKEN")
+    if not token:
+        raise ValueError("MD_TOKEN is not found in .env")
+
+    db_name = os.getenv("MD_DATABASE")
+    schema_name = os.getenv("MD_SCHEMA")
+    if not db_name or not schema_name:
+        raise ValueError("MD_DATABASE / MD_SCHEMA are not set in .env")
+
+    target = f"{db_name}.{schema_name}.{table_name}"
+
+    con = duckdb.connect(f"md:{db_name}?motherduck_token={token}")
+    try:
+        # Check how many duplicate rows exist
+        dup_count = con.execute(f"""
+            SELECT COUNT(*)
+            FROM (
+                SELECT uuid
+                FROM {target}
+                GROUP BY uuid
+                HAVING COUNT(*) > 1
+            );
+        """).fetchone()[0]
+        print(f"Number of UUIDs with duplicates: {dup_count}")
+        if dup_count == 0:
+            return 0
+
+        # Deduplicate by creating or replacing the table keeping only 1 row per uuid
+        print(f"Deduplicating {target}...")
+        con.execute(f"""
+            CREATE OR REPLACE TABLE {target} AS
+            SELECT * EXCLUDE (row_num)
+            FROM (
+                SELECT *, ROW_NUMBER() OVER (PARTITION BY uuid) AS row_num
+                FROM {target}
+            )
+            WHERE row_num = 1;
+        """)
+        print(f"Deduplicated {target}: {dup_count} uuid(s) had duplicates.")
+        return dup_count
+    finally:
+        con.close()
