@@ -21,13 +21,13 @@ def download_rfm_tl(page, url, filename, export_selector=None):
         page.click(export_selector)
 
     print(f"downloading {filename}...")
-    with page.expect_download() as download_info:
+    with page.expect_download(timeout=300000) as download_info:
         if export_selector:
              page.wait_for_selector("text=Print to Excel", state="visible", timeout=60000)
-             page.click("text=Print to Excel")
+             page.click("text=Print to Excel", no_wait_after=True)
         else:
              page.wait_for_selector("text=Export to Excel", state="visible", timeout=60000)
-             page.click("text=Export to Excel")
+             page.click("text=Export to Excel", no_wait_after=True)
 
     download = download_info.value
     path = os.path.join("downloads", filename)
