@@ -99,7 +99,7 @@ def transform_po_silver(raw_path, tl_path, rfm_df=None):
                 n.manual_update_date, 
                 c.po_update_regex,
                 n.update_rfm_regex,
-                try_cast(c.Requisition_Approved_Date AS DATE),
+                parse_excel_date(c.Requisition_Approved_Date),
                 DATE '2020-01-01'
             ) AS Used_RFM_Approved_Date,
             n.background_update
@@ -181,13 +181,13 @@ def transform_po_silver(raw_path, tl_path, rfm_df=None):
                 ELSE raw_val
             END AS is_val,
             coalesce(timedate_days, default_sla_days) AS final_sla_days,
-            NULLIF(try_cast(Used_RFM_Approved_Date AS DATE), DATE '2020-01-01') AS d_used_rfm_approved,
-            try_cast(PO_Submit_Date AS DATE) AS d_po_submit,
-            try_cast(PO_Approval_Date AS DATE) AS d_po_approval,
-            try_cast(Receive_PO_Date AS DATE) AS d_receive_po,
-            try_cast(Received_TL_Date AS DATE) AS d_received_tl,
-            try_cast(PO_Required_Date AS DATE) AS d_po_required,
-            try_cast(Requisition_Required_Date AS DATE) AS d_req_required
+            NULLIF(parse_excel_date(Used_RFM_Approved_Date), DATE '2020-01-01') AS d_used_rfm_approved,
+            parse_excel_date(PO_Submit_Date) AS d_po_submit,
+            parse_excel_date(PO_Approval_Date) AS d_po_approval,
+            parse_excel_date(Receive_PO_Date) AS d_receive_po,
+            parse_excel_date(Received_TL_Date) AS d_received_tl,
+            parse_excel_date(PO_Required_Date) AS d_po_required,
+            parse_excel_date(Requisition_Required_Date) AS d_req_required
         FROM po_summed
     ),
     po_metric_prep AS (
@@ -220,12 +220,12 @@ def transform_po_silver(raw_path, tl_path, rfm_df=None):
         ),
         background_update, 
         -- 1. Aging calculations
-        date_diff('day', try_cast(Receive_PO_Date AS DATE), current_date) AS aging_receive,
-        date_diff('day', try_cast(Shipped_Date AS DATE), current_date) AS aging_ship,
-        date_diff('day', try_cast(Created_TL_Date AS DATE), current_date) AS aging_tl,
-        date_diff('day', try_cast(PO_Approval_Date AS DATE), current_date) AS aging_po_approve,
-        date_diff('day', try_cast(PO_Submit_Date AS DATE), current_date) AS aging_po_submit,
-        date_diff('day', try_cast(Used_RFM_Approved_Date AS DATE), current_date) AS aging_used_req_approved,
+        date_diff('day', parse_excel_date(Receive_PO_Date), current_date) AS aging_receive,
+        date_diff('day', parse_excel_date(Shipped_Date), current_date) AS aging_ship,
+        date_diff('day', parse_excel_date(Created_TL_Date), current_date) AS aging_tl,
+        date_diff('day', parse_excel_date(PO_Approval_Date), current_date) AS aging_po_approve,
+        date_diff('day', parse_excel_date(PO_Submit_Date), current_date) AS aging_po_submit,
+        date_diff('day', parse_excel_date(Used_RFM_Approved_Date), current_date) AS aging_used_req_approved,
         date_diff('day', current_date, farthest_required_date) AS remaining_day_ontime,
         
         -- 2. Advanced PT Extraction

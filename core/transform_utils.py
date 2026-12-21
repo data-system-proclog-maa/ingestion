@@ -40,6 +40,20 @@ def register_silver_macros(con: duckdb.DuckDBPyConnection):
         );
     """)
 
+    # 3b. Parse a date value that may arrive as a real date/timestamp, an ISO-ish
+    # string, or an Excel serial number stored as text (e.g. "46337.5", which is
+    # 2026-11-11). Used by gold and silver date casts.
+    con.execute(r"""
+    CREATE OR REPLACE MACRO parse_excel_date(val) AS
+        COALESCE(
+            try_cast(val AS DATE),
+            CASE
+                WHEN try_cast(val AS DOUBLE) BETWEEN 1 AND 2958465
+                THEN try_cast(DATE '1899-12-30' + INTERVAL (try_cast(val AS DOUBLE)) DAY AS DATE)
+            END
+        );
+    """)
+
     # 4. Advanced PT Extraction
     con.execute(r"""
     CREATE OR REPLACE MACRO extract_pt_name(dept_base, clean_dept) AS 
