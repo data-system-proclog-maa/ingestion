@@ -130,43 +130,48 @@ def main():
                     con = duckdb.connect()
                     
                     # 1. Proactively find a working Excel reader
-                    reader_func = None
+                    # DuckDB's excel extension exposes read_xlsx (not read_excel).
+                    # st_read (spatial) treats the first row as data unless HEADERS=FORCE
+                    # is set, which produced the "Field1" dummy-schema binder error.
+                    reader_call = None
                     # Try excel extension first
                     try:
                         con.execute("LOAD excel;")
-                        con.execute(f"SELECT * FROM read_excel('{excel_path}') LIMIT 0")
-                        reader_func = "read_excel"
+                        con.execute(f"SELECT * FROM read_xlsx('{excel_path}') LIMIT 0")
+                        reader_call = f"read_xlsx('{excel_path}')"
                     except:
                         # Try spatial fallback
                         try:
                             con.execute("LOAD spatial;")
-                            con.execute(f"SELECT * FROM st_read('{excel_path}') LIMIT 0")
-                            reader_func = "st_read"
+                            con.execute(
+                                f"SELECT * FROM st_read('{excel_path}', open_options=['HEADERS=FORCE']) LIMIT 0"
+                            )
+                            reader_call = f"st_read('{excel_path}', open_options=['HEADERS=FORCE'])"
                         except:
                             con.close()
-                            raise ImportError("No working DuckDB Excel reader found (tried read_excel and st_read).")
-                    
+                            raise ImportError("No working DuckDB Excel reader found (tried read_xlsx and st_read).")
+
                     # 2. Get raw column names using the verified reader
                     temp_view = f"temp_{key}"
-                    con.execute(f"CREATE OR REPLACE VIEW {temp_view} AS SELECT * FROM {reader_func}('{excel_path}') LIMIT 0")
+                    con.execute(f"CREATE OR REPLACE VIEW {temp_view} AS SELECT * FROM {reader_call} LIMIT 0")
                     raw_cols = [col[0] for col in con.execute(f"DESCRIBE {temp_view}").fetchall()]
-                    
+
                     # Guard: Validate that reader extracted real columns, not a single dummy column (like Field1) from an empty/corrupted export
                     if len(raw_cols) <= 2 and any(c.lower().startswith('field') for c in raw_cols):
                         con.close()
-                        raise ValueError(f"DuckDB {reader_func} detected invalid/empty schema {raw_cols} for {key}.")
+                        raise ValueError(f"DuckDB reader detected invalid/empty schema {raw_cols} for {key}.")
 
                     # 3. Map cleaned names
                     select_parts = []
                     for col in raw_cols:
                         clean = col.replace(' ', '_').replace('/', '_').replace('-', '_').replace('%', 'pct')
                         select_parts.append(f'"{col}" AS "{clean}"')
-                    
+
                     select_sql = ", ".join(select_parts)
-                    
+
                     # 4. Export to Parquet (High performance)
-                    print(f"DuckDB ({reader_func}) converting {key} to Parquet...")
-                    con.execute(f"COPY (SELECT {select_sql} FROM {reader_func}('{excel_path}')) TO '{pq_path}' (FORMAT 'PARQUET')")
+                    print(f"DuckDB converting {key} to Parquet...")
+                    con.execute(f"COPY (SELECT {select_sql} FROM {reader_call}) TO '{pq_path}' (FORMAT 'PARQUET')")
                     con.close()
                     return key, excel_path, pq_path
                 except Exception as e:
