@@ -1,6 +1,11 @@
 import os
 from core.config import dailyConfig
 
+# Server-side "Print to Excel" generation for the full PO list can take
+# several minutes; the default 30s click timeout and an earlier 5min wait
+# were both too short.
+PO_EXPORT_TIMEOUT_MS = 900000  # 15 minutes
+
 def login_to_cps(page, config=dailyConfig):
     print("logging in to cps...")
     page.goto(config.URL_BASE)
@@ -67,10 +72,10 @@ def download_po(page, config=dailyConfig):
     page.click(popout_arrow)
     page.wait_for_timeout(2000)
     
-    print("downloading po entry list (300s timeout)...")
+    print(f"downloading po entry list ({PO_EXPORT_TIMEOUT_MS // 1000}s timeout)...")
     try:
         page.wait_for_selector("text=Print to Excel", state="visible", timeout=60000)
-        with page.expect_download(timeout=300000) as download_info:
+        with page.expect_download(timeout=PO_EXPORT_TIMEOUT_MS) as download_info:
             page.click("text=Print to Excel", no_wait_after=True)
             print("server generating file...")
         

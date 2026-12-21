@@ -92,7 +92,7 @@ def main():
                 # Capture screenshot on failure for debugging in CI
                 screenshot_path = os.path.join(dailyConfig.DOWNLOAD_DIR, "failure_screenshot.png")
                 try:
-                    page.screenshot(path=screenshot_path)
+                    page.screenshot(path=screenshot_path, timeout=5000)
                     print(f"Playwright error screenshot saved to: {screenshot_path}")
                 except Exception as screenshot_err:
                     print(f"Failed to capture screenshot: {screenshot_err}")
