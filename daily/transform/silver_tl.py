@@ -26,9 +26,22 @@ def transform_tl_silver(raw_path):
     url = dailyConfig.URL_TL_NORMALISASI
     fetch_normalization_df(con, url, 'df_tl_norm', ['TL Number', 'remarks'])
 
-    query = r"""
+    # ETA comes from Excel as an Excel serial date (e.g. 46337.5) or a text
+    # date, and blanks can arrive as empty strings. Power BI expects a DATE.
+    # Normalize it to a real DATE with blanks -> NULL.
+    tl_cols = [c[0] for c in con.execute("DESCRIBE df_tl").fetchall()]
+    eta_col = next((c for c in tl_cols if c.lower() == "eta"), None)
+    if eta_col:
+        base_select = (
+            f't.* EXCLUDE ("{eta_col}"), '
+            f'parse_excel_date(t."{eta_col}") AS "{eta_col}"'
+        )
+    else:
+        base_select = "t.*"
+
+    query = rf"""
     SELECT 
-        t.*,
+        {base_select},
         -- Calculate lead_time: difference in days between Shipped Date and Received Date
         -- Returns NULL if either date is missing/empty
         CASE 
