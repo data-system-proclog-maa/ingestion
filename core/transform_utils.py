@@ -41,12 +41,14 @@ def register_silver_macros(con: duckdb.DuckDBPyConnection):
     """)
 
     # 3b. Parse a date value that may arrive as a real date/timestamp, an ISO-ish
-    # string, or an Excel serial number stored as text (e.g. "46337.5", which is
-    # 2026-11-11). Used by gold and silver date casts.
+    # string, a dd/mm/yyyy text date, or an Excel serial number stored as text
+    # (e.g. "46337.5", which is 2026-11-11). Used by gold and silver date casts.
     con.execute(r"""
     CREATE OR REPLACE MACRO parse_excel_date(val) AS
         COALESCE(
             try_cast(val AS DATE),
+            try_cast(try_strptime(trim(cast(val AS VARCHAR)), '%d/%m/%Y') AS DATE),
+            try_cast(try_strptime(trim(cast(val AS VARCHAR)), '%d-%m-%Y') AS DATE),
             CASE
                 WHEN try_cast(val AS DOUBLE) BETWEEN 1 AND 2958465
                 THEN try_cast(DATE '1899-12-30' + INTERVAL (try_cast(val AS DOUBLE)) DAY AS DATE)
@@ -204,3 +206,28 @@ def fetch_normalization_df(con: duckdb.DuckDBPyConnection, url: str, view_name: 
         df_norm = pd.DataFrame(columns=fallback_columns)
         con.register(view_name, df_norm)
     return df_norm
+
+
+def normalize_date_columns_df(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Normalize date-like columns (eta, date, *_date) in a pandas DataFrame to
+    datetime64. Handles real dates, ISO/dd-mm-yyyy text, empty strings, and
+    Excel serial numbers (including serials stored as text). Empty values -> NaT.
+    """
+    for col in df.columns:
+        low = str(col).lower()
+        if not (low == "eta" or low == "date" or low.endswith("_date")):
+            continue
+        s = df[col]
+        if pd.api.types.is_datetime64_any_dtype(s):
+            df[col] = pd.to_datetime(s, errors="coerce")
+            continue
+        if pd.api.types.is_numeric_dtype(s):
+            df[col] = pd.to_datetime(s, unit="D", origin="1899-12-30", errors="coerce")
+            continue
+        text = s.astype("string").str.strip().replace({"": pd.NA, "nan": pd.NA})
+        parsed = pd.to_datetime(text, errors="coerce", dayfirst=True, format="mixed")
+        numeric = pd.to_numeric(text, errors="coerce")
+        serial = pd.to_datetime(numeric, unit="D", origin="1899-12-30", errors="coerce")
+        df[col] = parsed.fillna(serial)
+    return df

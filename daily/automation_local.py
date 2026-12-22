@@ -27,6 +27,7 @@ from google.oauth2 import service_account
 from google.cloud import bigquery
 
 from core.config import dailyConfig
+from core.transform_utils import register_silver_macros, normalize_date_columns_df
 from core.synology import get_synology_connection, ensure_synology_path, upload_to_synology_direct
 from core.bigquery import upload_to_bq, load_dataframe_to_bq
 from core.postgres import upload_to_postgres, load_dataframe_to_postgres
@@ -129,6 +130,7 @@ def main():
                 try:
                     import duckdb
                     con = duckdb.connect()
+                    register_silver_macros(con)
 
                     # 1. Proactively find a working Excel reader
                     # DuckDB's excel extension exposes read_xlsx (not read_excel).
@@ -171,7 +173,13 @@ def main():
                         select_parts.append('ROW_NUMBER() OVER () AS "OGC_FID"')
                     for col in raw_cols:
                         clean = col.replace(' ', '_').replace('/', '_').replace('-', '_').replace('%', 'pct')
-                        select_parts.append(f'"{col}" AS "{clean}"')
+                        low = clean.lower()
+                        if low == 'eta' or low == 'date' or low.endswith('_date'):
+                            # Normalize Excel serials / text dates / empty strings to DATE
+                            # (blank -> NULL) so every date column has a consistent type.
+                            select_parts.append(f'parse_excel_date("{col}") AS "{clean}"')
+                        else:
+                            select_parts.append(f'"{col}" AS "{clean}"')
 
                     select_sql = ", ".join(select_parts)
 
@@ -189,6 +197,7 @@ def main():
                         if len(df.columns) <= 2 and any(str(c).lower().startswith('field') or str(c).lower().startswith('unnamed') for c in df.columns):
                             raise ValueError(f"Downloaded file {excel_path} has empty/corrupted schema: {list(df.columns)}")
                         df.columns = [str(c).replace(' ', '_').replace('/', '_').replace('-', '_').replace('%', 'pct') for c in df.columns]
+                        df = normalize_date_columns_df(df)
                         if not any(str(c).lower() == 'ogc_fid' for c in df.columns):
                             df.insert(0, "OGC_FID", range(1, len(df) + 1))
                         df.to_parquet(pq_path)
