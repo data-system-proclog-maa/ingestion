@@ -163,6 +163,11 @@ def main():
 
                     # 3. Map cleaned names
                     select_parts = []
+                    # Power BI's model still references the OGC_FID column that the
+                    # old st_read (spatial) reader used to add. read_xlsx does not
+                    # produce it, so recreate it here to keep the table schema stable.
+                    if not any(c.lower() == 'ogc_fid' for c in raw_cols):
+                        select_parts.append('ROW_NUMBER() OVER () AS "OGC_FID"')
                     for col in raw_cols:
                         clean = col.replace(' ', '_').replace('/', '_').replace('-', '_').replace('%', 'pct')
                         select_parts.append(f'"{col}" AS "{clean}"')
@@ -183,6 +188,8 @@ def main():
                         if len(df.columns) <= 2 and any(str(c).lower().startswith('field') or str(c).lower().startswith('unnamed') for c in df.columns):
                             raise ValueError(f"Downloaded file {excel_path} has empty/corrupted schema: {list(df.columns)}")
                         df.columns = [str(c).replace(' ', '_').replace('/', '_').replace('-', '_').replace('%', 'pct') for c in df.columns]
+                        if not any(str(c).lower() == 'ogc_fid' for c in df.columns):
+                            df.insert(0, "OGC_FID", range(1, len(df) + 1))
                         df.to_parquet(pq_path)
                         return key, excel_path, pq_path
                     except Exception as e2:
