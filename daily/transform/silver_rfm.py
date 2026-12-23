@@ -61,14 +61,14 @@ def transform_rfm_silver(raw_path):
                 greatest(n.updated_date, r.update_rfm_regex),
                 n.updated_date, 
                 r.update_rfm_regex,
-                parse_excel_date(r.Requisition_Approved_Date),
+                try_cast(r.Requisition_Approved_Date AS DATE),
                 DATE '2020-01-01'
             ) AS Used_RFM_Approved_Date,
             COALESCE(
                 n.updated_required_date,
-                greatest(parse_excel_date(r.PO_Required_Date), parse_excel_date(r.Requisition_Required_Date)),
-                parse_excel_date(r.PO_Required_Date),
-                parse_excel_date(r.Requisition_Required_Date)
+                greatest(try_cast(r.PO_Required_Date AS DATE), try_cast(r.Requisition_Required_Date AS DATE)),
+                try_cast(r.PO_Required_Date AS DATE),
+                try_cast(r.Requisition_Required_Date AS DATE)
             ) AS farthest_required_date
         FROM rfm_with_base r
         LEFT JOIN rfm_norm n ON cast(r.Requisition_Number AS VARCHAR) = n.req_number
@@ -96,8 +96,8 @@ def transform_rfm_silver(raw_path):
         get_location_group(Project) AS location_group,
 
         -- 5. Aging Dates
-        date_diff('day', parse_excel_date(Requisition_Approved_Date), current_date) AS aging_req_approved,
-        date_diff('day', parse_excel_date(Used_RFM_Approved_Date), current_date) AS aging_used_req_approved,
+        date_diff('day', try_cast(Requisition_Approved_Date AS DATE), current_date) AS aging_req_approved,
+        date_diff('day', try_cast(Used_RFM_Approved_Date AS DATE), current_date) AS aging_used_req_approved,
         date_diff('day', current_date, farthest_required_date) AS remaining_day_ontime,
 
         -- 6. Category Merged

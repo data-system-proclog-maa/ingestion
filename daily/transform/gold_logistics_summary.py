@@ -1,6 +1,5 @@
 import duckdb
 import pandas as pd
-from core.transform_utils import register_silver_macros
 
 def transform_gold_logistics(po_processed_df):
     """
@@ -12,7 +11,6 @@ def transform_gold_logistics(po_processed_df):
 
     # Initialize DuckDB
     con = duckdb.connect()
-    register_silver_macros(con)
     
     # We pass the pandas dataframe into duckdb just by referencing its variable name 'df'
     df = po_processed_df
@@ -32,7 +30,7 @@ def transform_gold_logistics(po_processed_df):
     po_summary AS (
         -- 2. Build the PO Summary Table (Daily)
         SELECT 
-            parse_excel_date(receive_po_date) AS "Date",
+            CAST(receive_po_date AS DATE) AS "Date",
             po_receive_location AS "Location",
             SUM(try_cast(qty_received AS DOUBLE)) AS "Item_Qty",
             COUNT(*) AS "Item_Count",
@@ -40,12 +38,12 @@ def transform_gold_logistics(po_processed_df):
             'PO' AS "Source"
         FROM filtered_base
         WHERE qty_received IS NOT NULL AND receive_po_date IS NOT NULL
-        GROUP BY parse_excel_date(receive_po_date), po_receive_location
+        GROUP BY CAST(receive_po_date AS DATE), po_receive_location
     ),
     tl_summary AS (
         -- 3. Build the TL Summary Table (Daily)
         SELECT 
-            parse_excel_date(received_tl_date) AS "Date",
+            CAST(received_tl_date AS DATE) AS "Date",
             final_destination_location AS "Location",
             SUM(try_cast(tl_qty_received AS DOUBLE)) AS "Item_Qty",
             COUNT(*) AS "Item_Count",
@@ -53,7 +51,7 @@ def transform_gold_logistics(po_processed_df):
             'TL' AS "Source"
         FROM filtered_base
         WHERE tl_qty_received IS NOT NULL AND received_tl_date IS NOT NULL
-        GROUP BY parse_excel_date(received_tl_date), final_destination_location
+        GROUP BY CAST(received_tl_date AS DATE), final_destination_location
     )
     -- 4. Combine (UNION) Both Tables
     SELECT * FROM po_summary

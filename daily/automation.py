@@ -13,7 +13,6 @@ from playwright.sync_api import sync_playwright
 from synology_api.filestation import FileStation
 
 from core.config import dailyConfig
-from core.transform_utils import register_silver_macros, normalize_date_columns_df
 from core.cps import login_to_cps, download_rfm_tl, download_po
 from core.synology import get_synology_connection, ensure_synology_path, upload_to_synology_direct
 from core.bigquery import upload_to_bq, load_dataframe_to_bq
@@ -129,62 +128,45 @@ def main():
                 try:
                     import duckdb
                     con = duckdb.connect()
-                    register_silver_macros(con)
                     
                     # 1. Proactively find a working Excel reader
-                    # DuckDB's excel extension exposes read_xlsx (not read_excel).
-                    # st_read (spatial) treats the first row as data unless HEADERS=FORCE
-                    # is set, which produced the "Field1" dummy-schema binder error.
-                    reader_call = None
+                    reader_func = None
                     # Try excel extension first
                     try:
                         con.execute("LOAD excel;")
-                        con.execute(f"SELECT * FROM read_xlsx('{excel_path}') LIMIT 0")
-                        reader_call = f"read_xlsx('{excel_path}')"
+                        con.execute(f"SELECT * FROM read_excel('{excel_path}') LIMIT 0")
+                        reader_func = "read_excel"
                     except:
                         # Try spatial fallback
                         try:
                             con.execute("LOAD spatial;")
-                            con.execute(
-                                f"SELECT * FROM st_read('{excel_path}', open_options=['HEADERS=FORCE']) LIMIT 0"
-                            )
-                            reader_call = f"st_read('{excel_path}', open_options=['HEADERS=FORCE'])"
+                            con.execute(f"SELECT * FROM st_read('{excel_path}') LIMIT 0")
+                            reader_func = "st_read"
                         except:
                             con.close()
-                            raise ImportError("No working DuckDB Excel reader found (tried read_xlsx and st_read).")
-
+                            raise ImportError("No working DuckDB Excel reader found (tried read_excel and st_read).")
+                    
                     # 2. Get raw column names using the verified reader
                     temp_view = f"temp_{key}"
-                    con.execute(f"CREATE OR REPLACE VIEW {temp_view} AS SELECT * FROM {reader_call} LIMIT 0")
+                    con.execute(f"CREATE OR REPLACE VIEW {temp_view} AS SELECT * FROM {reader_func}('{excel_path}') LIMIT 0")
                     raw_cols = [col[0] for col in con.execute(f"DESCRIBE {temp_view}").fetchall()]
-
+                    
                     # Guard: Validate that reader extracted real columns, not a single dummy column (like Field1) from an empty/corrupted export
                     if len(raw_cols) <= 2 and any(c.lower().startswith('field') for c in raw_cols):
                         con.close()
-                        raise ValueError(f"DuckDB reader detected invalid/empty schema {raw_cols} for {key}.")
+                        raise ValueError(f"DuckDB {reader_func} detected invalid/empty schema {raw_cols} for {key}.")
 
                     # 3. Map cleaned names
                     select_parts = []
-                    # Power BI's model still references the OGC_FID column that the
-                    # old st_read (spatial) reader used to add. read_xlsx does not
-                    # produce it, so recreate it here to keep the table schema stable.
-                    if not any(c.lower() == 'ogc_fid' for c in raw_cols):
-                        select_parts.append('ROW_NUMBER() OVER () AS "OGC_FID"')
                     for col in raw_cols:
                         clean = col.replace(' ', '_').replace('/', '_').replace('-', '_').replace('%', 'pct')
-                        low = clean.lower()
-                        if low == 'eta' or low == 'date' or low.endswith('_date'):
-                            # Normalize Excel serials / text dates / empty strings to DATE
-                            # (blank -> NULL) so every date column has a consistent type.
-                            select_parts.append(f'parse_excel_date("{col}") AS "{clean}"')
-                        else:
-                            select_parts.append(f'"{col}" AS "{clean}"')
-
+                        select_parts.append(f'"{col}" AS "{clean}"')
+                    
                     select_sql = ", ".join(select_parts)
-
+                    
                     # 4. Export to Parquet (High performance)
-                    print(f"DuckDB converting {key} to Parquet...")
-                    con.execute(f"COPY (SELECT {select_sql} FROM {reader_call}) TO '{pq_path}' (FORMAT 'PARQUET')")
+                    print(f"DuckDB ({reader_func}) converting {key} to Parquet...")
+                    con.execute(f"COPY (SELECT {select_sql} FROM {reader_func}('{excel_path}')) TO '{pq_path}' (FORMAT 'PARQUET')")
                     con.close()
                     return key, excel_path, pq_path
                 except Exception as e:
@@ -196,9 +178,6 @@ def main():
                         if len(df.columns) <= 2 and any(str(c).lower().startswith('field') or str(c).lower().startswith('unnamed') for c in df.columns):
                             raise ValueError(f"Downloaded file {excel_path} has empty/corrupted schema: {list(df.columns)}")
                         df.columns = [str(c).replace(' ', '_').replace('/', '_').replace('-', '_').replace('%', 'pct') for c in df.columns]
-                        df = normalize_date_columns_df(df)
-                        if not any(str(c).lower() == 'ogc_fid' for c in df.columns):
-                            df.insert(0, "OGC_FID", range(1, len(df) + 1))
                         df.to_parquet(pq_path)
                         return key, excel_path, pq_path
                     except Exception as e2:

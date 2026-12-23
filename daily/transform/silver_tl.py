@@ -2,7 +2,7 @@ import duckdb
 import os
 import pandas as pd
 from core.config import dailyConfig
-from core.transform_utils import init_duckdb_view, fetch_normalization_df, register_silver_macros
+from core.transform_utils import init_duckdb_view, fetch_normalization_df
 
 def transform_tl_silver(raw_path):
     """
@@ -18,37 +18,21 @@ def transform_tl_silver(raw_path):
         con.close()
         return None
 
-    # Register SQL macros (parse_excel_date, etc.)
-    register_silver_macros(con)
-
     # Fetch Normalisasi Google Sheet
     print("Fetching TL Normalisasi from Google Sheets...")
     url = dailyConfig.URL_TL_NORMALISASI
     fetch_normalization_df(con, url, 'df_tl_norm', ['TL Number', 'remarks'])
 
-    # ETA comes from Excel as an Excel serial date (e.g. 46337.5) or a text
-    # date, and blanks can arrive as empty strings. Power BI expects a DATE.
-    # Normalize it to a real DATE with blanks -> NULL.
-    tl_cols = [c[0] for c in con.execute("DESCRIBE df_tl").fetchall()]
-    eta_col = next((c for c in tl_cols if c.lower() == "eta"), None)
-    if eta_col:
-        base_select = (
-            f't.* EXCLUDE ("{eta_col}"), '
-            f'parse_excel_date(t."{eta_col}") AS "{eta_col}"'
-        )
-    else:
-        base_select = "t.*"
-
-    query = rf"""
+    query = r"""
     SELECT 
-        {base_select},
+        t.*,
         -- Calculate lead_time: difference in days between Shipped Date and Received Date
         -- Returns NULL if either date is missing/empty
         CASE 
             WHEN t.Shipped_Date IS NULL OR t.Received_Date IS NULL 
                  OR trim(cast(t.Shipped_Date AS VARCHAR)) = '' 
                  OR trim(cast(t.Received_Date AS VARCHAR)) = '' THEN NULL
-            ELSE date_diff('day', parse_excel_date(t.Shipped_Date), parse_excel_date(t.Received_Date))
+            ELSE date_diff('day', try_cast(t.Shipped_Date AS DATE), try_cast(t.Received_Date AS DATE))
         END AS lead_time,
 
         -- Calculate shipped_ontime marker: 1 if TL is in normalization override list,
@@ -60,7 +44,7 @@ def transform_tl_silver(raw_path):
                     WHEN t.Shipped_Date IS NULL OR t.Received_Date IS NULL 
                          OR trim(cast(t.Shipped_Date AS VARCHAR)) = '' 
                          OR trim(cast(t.Received_Date AS VARCHAR)) = '' THEN NULL
-                    ELSE date_diff('day', parse_excel_date(t.Shipped_Date), parse_excel_date(t.Received_Date))
+                    ELSE date_diff('day', try_cast(t.Shipped_Date AS DATE), try_cast(t.Received_Date AS DATE))
                 END
             ) IS NULL THEN NULL
             WHEN (
@@ -68,7 +52,7 @@ def transform_tl_silver(raw_path):
                     WHEN t.Shipped_Date IS NULL OR t.Received_Date IS NULL 
                          OR trim(cast(t.Shipped_Date AS VARCHAR)) = '' 
                          OR trim(cast(t.Received_Date AS VARCHAR)) = '' THEN NULL
-                    ELSE date_diff('day', parse_excel_date(t.Shipped_Date), parse_excel_date(t.Received_Date))
+                    ELSE date_diff('day', try_cast(t.Shipped_Date AS DATE), try_cast(t.Received_Date AS DATE))
                 END
             ) <= 6 THEN 1
             WHEN t."To" = 'MMS Ranoomeeto' AND (
@@ -76,7 +60,7 @@ def transform_tl_silver(raw_path):
                     WHEN t.Shipped_Date IS NULL OR t.Received_Date IS NULL 
                          OR trim(cast(t.Shipped_Date AS VARCHAR)) = '' 
                          OR trim(cast(t.Received_Date AS VARCHAR)) = '' THEN NULL
-                    ELSE date_diff('day', parse_excel_date(t.Shipped_Date), parse_excel_date(t.Received_Date))
+                    ELSE date_diff('day', try_cast(t.Shipped_Date AS DATE), try_cast(t.Received_Date AS DATE))
                 END
             ) <= 8 THEN 1
             ELSE 0
