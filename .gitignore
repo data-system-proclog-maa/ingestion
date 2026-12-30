@@ -7,3 +7,6 @@
 *.json
 
 __pycache__
+
+# Power BI Semantic Model
+weekly_baru.SemanticModel/
