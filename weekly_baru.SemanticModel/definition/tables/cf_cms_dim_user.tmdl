@@ -1,0 +1,51 @@
+table cf_cms_dim_user
+	lineageTag: 4b69b623-fb86-4f03-a2ee-0c1ab3c69460
+
+	column user_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 43418aff-545b-403a-be8e-be6635308d2c
+		summarizeBy: none
+		sourceColumn: user_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_id
+		dataType: string
+		lineageTag: ee040377-a969-4a69-9419-9ea9db581c60
+		summarizeBy: none
+		sourceColumn: user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_name
+		dataType: string
+		lineageTag: fe500ece-ab17-4387-8efa-0390680b1c17
+		summarizeBy: none
+		sourceColumn: user_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_position
+		dataType: string
+		lineageTag: 54955b2a-5a74-4650-97d8-91df072da823
+		summarizeBy: none
+		sourceColumn: user_position
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cf_cms_dim_user = m
+		mode: import
+		queryGroup: cloudflare_cms
+		source =
+				let
+				  Source = cf_cms,
+				  Navigation = Source[dim_user],
+				  #"Converted to table" = Table.FromList(Navigation, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				  #"Expanded Column1" = Table.ExpandRecordColumn(#"Converted to table", "Column1", {"user_sk", "user_id", "user_name", "user_position"}, {"user_sk", "user_id", "user_name", "user_position"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Expanded Column1", {{"user_sk", Int64.Type}, {"user_id", type text}, {"user_name", type text}, {"user_position", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

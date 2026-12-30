@@ -1,0 +1,101 @@
+table cf_wti
+	lineageTag: 9dc6e2f1-5197-4c9f-94bd-de1be4e51be0
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 596ad3be-16f0-42e8-84f7-69ffa5093865
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cbdd0a93-0764-476c-aa8d-3b22599c08a8
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column price_usd
+		dataType: double
+		lineageTag: 15481542-3809-4785-8053-8441e41195f5
+		summarizeBy: sum
+		sourceColumn: price_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column source
+		dataType: string
+		lineageTag: 945a2fec-7e72-4f3a-96d7-0ab7eeab5649
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column key_used
+		dataType: string
+		lineageTag: 6aa92555-9c9a-47a1-94f6-dda48b46cfd4
+		summarizeBy: none
+		sourceColumn: key_used
+
+		annotation SummarizationSetBy = Automatic
+
+	column scraped_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0d66bb48-4c6b-4592-96a6-1951ac228f0d
+		summarizeBy: none
+		sourceColumn: scraped_at
+
+		variation Variation
+			isDefault
+			relationship: f454b9bc-6001-4561-a430-e1702e90f254
+			defaultHierarchy: LocalDateTable_7aa8f6e0-088a-405e-8410-9b37c31961ef.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cf_wti = m
+		mode: import
+		queryGroup: cloudflare_solar
+		source = ```
+				let
+				    // 1. Point to the master staging query
+				    Source = cf_aio,
+				    
+				    // 2. Drill down into the specific list for WTI Prices only
+				    wti_list = Source[wti_prices],
+				    
+				    // 3. Convert that specific list to a table
+				    ToTable = Table.FromList(wti_list, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				    
+				    // 4. Expand the records using your exact column names
+				    ExpandedRecord = Table.ExpandRecordColumn(ToTable, "Column1", 
+				        {"id", "date", "price_usd", "source", "key_used", "scraped_at"}, 
+				        {"id", "date", "price_usd", "source", "key_used", "scraped_at"}
+				    ),
+				    
+				    // 5. Apply your specific data types
+				    ChangedType = Table.TransformColumnTypes(ExpandedRecord,{
+				        {"id", Int64.Type}, 
+				        {"date", type date}, 
+				        {"price_usd", type number}, 
+				        {"source", type text}, 
+				        {"key_used", type text}, 
+				        {"scraped_at", type datetime}
+				    }),
+				    
+				    // 6. Sort the rows descending by ID
+				    SortedRows = Table.Sort(ChangedType,{{"id", Order.Descending}})
+				in
+				    SortedRows
+				```
+
+	annotation PBI_ResultType = Table
+

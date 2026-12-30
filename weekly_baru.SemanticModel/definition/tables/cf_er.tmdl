@@ -1,0 +1,99 @@
+table cf_er
+	lineageTag: 4228c069-898d-4965-81ed-3fc089ec0895
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 38bd5b27-13d7-4cb6-911f-284778503ac5
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ba55c64f-fa7e-4047-992c-269877ae77ac
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column base_currency
+		dataType: string
+		lineageTag: c036feac-6e5e-42f6-8294-c8a434a8df1d
+		summarizeBy: none
+		sourceColumn: base_currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_currency
+		dataType: string
+		lineageTag: 5b1bc133-88cd-4ca6-8e1a-2d503cbb37e9
+		summarizeBy: none
+		sourceColumn: target_currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column rate
+		dataType: double
+		lineageTag: 0c3eb13b-9268-499a-9384-f9630c3ab169
+		summarizeBy: sum
+		sourceColumn: rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column source
+		dataType: string
+		lineageTag: 0b48711a-cf77-475d-b281-4a2a9e1b9b52
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cf_er = m
+		mode: import
+		queryGroup: cloudflare_solar
+		source = ```
+				let
+				    // 1. Point to the master staging query
+				    Source = cf_aio,
+				    
+				    // 2. Drill down into the specific list for Exchange Rates
+				    // (Note: Using "exchange_rates" based on your previous screenshot)
+				    rate_list = Source[exchange_rates],
+				    
+				    // 3. Convert that specific list to a table
+				    ToTable = Table.FromList(rate_list, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				    
+				    // 4. Expand the records into columns
+				    ExpandedRecord = Table.ExpandRecordColumn(ToTable, "Column1", 
+				        {"id", "date", "base_currency", "target_currency", "rate", "source"}, 
+				        {"id", "date", "base_currency", "target_currency", "rate", "source"}
+				    ),
+				    
+				    // 5. Apply data types
+				    ChangedType = Table.TransformColumnTypes(ExpandedRecord,{
+				        {"id", Int64.Type}, 
+				        {"date", type date}, 
+				        {"base_currency", type text}, 
+				        {"target_currency", type text}, 
+				        {"rate", type number}, 
+				        {"source", type text}
+				    }),
+				    
+				    // 6. Sort the rows descending by ID
+				    SortedRows = Table.Sort(ChangedType,{{"id", Order.Descending}}),
+				    
+				    // 7. Filter for USD Only
+				    FilteredUSD = Table.SelectRows(SortedRows, each ([base_currency] = "USD"))
+				in
+				    FilteredUSD
+				```
+
+	annotation PBI_ResultType = Table
+

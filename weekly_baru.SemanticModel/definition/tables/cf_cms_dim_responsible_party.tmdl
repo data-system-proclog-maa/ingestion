@@ -1,0 +1,58 @@
+table cf_cms_dim_responsible_party
+	lineageTag: 272a2fd1-70b4-4493-8967-1a686a8a4f7e
+
+	column responsible_party_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 225d2721-7db4-4784-91ec-060a1fdeb7e9
+		summarizeBy: none
+		sourceColumn: responsible_party_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column party_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ad04ab1e-6961-40a2-a58b-b186ecbb0449
+		summarizeBy: sum
+		sourceColumn: party_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column party_name
+		dataType: string
+		lineageTag: 3a0ca1e5-d118-46db-bd95-348603e3eccf
+		summarizeBy: none
+		sourceColumn: party_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3003d656-5dca-4093-880d-0523490fd97e
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: b9bd6c58-4b95-4343-ad19-ebb5c4351e83
+			defaultHierarchy: LocalDateTable_416a9c96-4d57-4972-bcfe-994b5a54f764.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cf_cms_dim_responsible_party = m
+		mode: import
+		queryGroup: cloudflare_cms
+		source =
+				let
+				  Source = cf_cms,
+				  Navigation = Source[dim_responsible_party],
+				  #"Converted to table" = Table.FromList(Navigation, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				  #"Expanded Column1" = Table.ExpandRecordColumn(#"Converted to table", "Column1", {"responsible_party_sk", "party_id", "party_name", "created_at"}, {"responsible_party_sk", "party_id", "party_name", "created_at"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Expanded Column1", {{"responsible_party_sk", Int64.Type}, {"party_id", Int64.Type}, {"created_at", type datetime}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

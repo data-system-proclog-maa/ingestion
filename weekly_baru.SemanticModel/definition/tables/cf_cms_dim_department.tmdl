@@ -1,0 +1,35 @@
+table cf_cms_dim_department
+	lineageTag: b6997fae-1d9f-43d8-9008-ca898f4cbe43
+
+	column department_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: d1ee3972-1dac-4c98-8114-271c0712c1e8
+		summarizeBy: none
+		sourceColumn: department_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column department_name
+		dataType: string
+		lineageTag: a0160b13-22f5-4ca8-a5be-76d6b6416852
+		summarizeBy: none
+		sourceColumn: department_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cf_cms_dim_department = m
+		mode: import
+		queryGroup: cloudflare_cms
+		source =
+				let
+				  Source = cf_cms,
+				  Navigation = Source[dim_department],
+				  #"Converted to table" = Table.FromList(Navigation, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				  #"Expanded Column1" = Table.ExpandRecordColumn(#"Converted to table", "Column1", {"department_sk", "department_name"}, {"department_sk", "department_name"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Expanded Column1", {{"department_sk", Int64.Type}, {"department_name", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

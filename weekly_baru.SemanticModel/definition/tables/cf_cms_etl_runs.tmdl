@@ -1,0 +1,111 @@
+table cf_cms_etl_runs
+	lineageTag: f4bcdec3-792d-445b-8f24-033b128fd86e
+
+	column id
+		dataType: string
+		lineageTag: 070723c4-f10c-4afc-99e2-ab72f6569cc9
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: b09f5a8b-eeda-4be1-9ebd-9e9c59cc69e6
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column started_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4f82d0ef-146a-408f-bd5d-41da40456b7b
+		summarizeBy: none
+		sourceColumn: started_at
+
+		variation Variation
+			isDefault
+			relationship: 2b27148f-43a7-4800-91f7-8a1ee46fc619
+			defaultHierarchy: LocalDateTable_3dd5bd25-fa14-4fb9-8da8-574d749f2271.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column finished_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3b4e525c-2c02-44cd-aa96-f876fb7fe09b
+		summarizeBy: none
+		sourceColumn: finished_at
+
+		variation Variation
+			isDefault
+			relationship: 59706fcd-a311-40ce-ad07-58600ebd7c5c
+			defaultHierarchy: LocalDateTable_fd195c8f-4404-4557-a36f-74424c9bf6da.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_ms
+		dataType: int64
+		formatString: 0
+		lineageTag: d1c65413-7dd2-447d-ac80-3ac91496a5de
+		summarizeBy: sum
+		sourceColumn: duration_ms
+
+		annotation SummarizationSetBy = Automatic
+
+	column rows_processed
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ae4399d-5303-4c8b-bb78-f7fd1440440e
+		summarizeBy: sum
+		sourceColumn: rows_processed
+
+		annotation SummarizationSetBy = Automatic
+
+	column error
+		dataType: string
+		lineageTag: 9cc3cee6-ff95-4df4-bc0d-d86061048bbe
+		summarizeBy: none
+		sourceColumn: error
+
+		annotation SummarizationSetBy = Automatic
+
+	column error_message
+		dataType: string
+		lineageTag: e21848b8-561a-4ce1-b42a-5220cf276d44
+		summarizeBy: none
+		sourceColumn: error_message
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9217aa2f-b969-40af-8313-83c413924ba7
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: 145cfedf-875b-4612-b87f-5873cba81672
+			defaultHierarchy: LocalDateTable_fd449111-c401-451b-bbea-bc40defc53dc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cf_cms_etl_runs = m
+		mode: import
+		queryGroup: cloudflare_cms
+		source =
+				let
+				  Source = cf_cms,
+				  Navigation = Source[etl_runs],
+				  #"Converted to table" = Table.FromList(Navigation, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				  #"Expanded Column1" = Table.ExpandRecordColumn(#"Converted to table", "Column1", {"id", "status", "started_at", "finished_at", "duration_ms", "rows_processed", "error", "error_message", "created_at"}, {"id", "status", "started_at", "finished_at", "duration_ms", "rows_processed", "error", "error_message", "created_at"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Expanded Column1", {{"started_at", type datetime}, {"finished_at", type datetime}, {"duration_ms", Int64.Type}, {"rows_processed", Int64.Type}, {"error", type text}, {"error_message", type text}, {"created_at", type datetime}}),
+				  #"Sorted rows" = Table.Sort(#"Changed column type", {{"id", Order.Descending}})
+				in
+				  #"Sorted rows"
+
+	annotation PBI_ResultType = Table
+

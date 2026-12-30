@@ -1,0 +1,115 @@
+table gs_contract_breakdown
+	lineageTag: 0d711216-6e95-4fb1-8001-273b59b30918
+
+	column item_name
+		dataType: string
+		lineageTag: d8bd4314-dfe0-41ca-9094-239b06cc4f7a
+		summarizeBy: none
+		sourceColumn: item_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit
+		dataType: string
+		lineageTag: 98bbe186-64f1-4d83-aea3-c40840a7e679
+		summarizeBy: none
+		sourceColumn: unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 776d1bbf-20e1-4907-80fd-8c4fdc33cfe8
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: int64
+		formatString: 0
+		lineageTag: b7c23f7a-2a1e-447a-8124-0b749a1fd709
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+	column update_price_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 40799e9f-423a-41c2-ae26-02e0977d4521
+		summarizeBy: none
+		sourceColumn: update_price_date
+
+		variation Variation
+			isDefault
+			relationship: 7ccadedc-96e4-4c47-827a-6b45e0fd415e
+			defaultHierarchy: LocalDateTable_23310aa3-fc65-41d4-93dc-1426cb181c30.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column expiry_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9bc6e15e-cf1e-4d6c-a99a-144718a8779c
+		summarizeBy: none
+		sourceColumn: expiry_date
+
+		variation Variation
+			isDefault
+			relationship: bd30669a-4cc9-482f-9a41-f43908f8b77a
+			defaultHierarchy: LocalDateTable_eb33f5e8-f5bc-4422-9264-5226dac03c7e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column supplier
+		dataType: string
+		lineageTag: 7d3f22cd-9b74-4576-84cc-aab60f803816
+		summarizeBy: none
+		sourceColumn: supplier
+
+		annotation SummarizationSetBy = Automatic
+
+	column pic
+		dataType: string
+		lineageTag: 69d133a5-8053-4e19-9d78-6524b26d676b
+		summarizeBy: none
+		sourceColumn: pic
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_no
+		dataType: string
+		lineageTag: b6584651-4bcd-4b42-a084-94ada0429680
+		summarizeBy: none
+		sourceColumn: contract_no
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gs_contract_breakdown = m
+		mode: import
+		queryGroup: gsheet
+		source = ```
+				let
+				    // 1. Define your GViz URL (Make sure to swap your ID and Sheet Name)
+				    SourceUrl = "https://docs.google.com/spreadsheets/d/1EZ7kPPvnRqvR5UN0Vi0NNLpLTNXEArzRklsVTIGb1vc/gviz/tq?tqx=out:csv&sheet=contract_breakdown",
+				    
+				    // 2. Fetch the web content as text/binary
+				    WebData = Web.Contents(SourceUrl),
+				    
+				    // 3. Parse it as a CSV document
+				    ParsedCsv = Csv.Document(WebData, [Delimiter=",", Columns=null, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    
+				    // 4. Promote the first row to headers
+				    PromotedHeaders = Table.PromoteHeaders(ParsedCsv, [PromoteAllScalarTypes=true]),
+				  #"Changed column type" = Table.TransformColumnTypes(PromotedHeaders, {{"update_price_date", type date}, {"item_name", type text}, {"unit", type text}, {"category", type text}, {"price", Int64.Type}, {"expiry_date", type date}, {"supplier", type text}, {"pic", type text}, {"contract_no", type text}})
+				in
+				    #"Changed column type"
+				```
+
+	annotation PBI_ResultType = Table
+

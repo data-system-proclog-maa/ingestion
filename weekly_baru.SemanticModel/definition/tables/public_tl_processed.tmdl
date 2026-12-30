@@ -1,0 +1,181 @@
+table public_tl_processed
+	lineageTag: af52f052-93f1-48ed-a527-a937d174a5db
+
+	column transfer_number
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 0cb683cf-0ebc-454b-99fd-e05821f2cdfe
+		summarizeBy: none
+		sourceColumn: transfer_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column from
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 9e46b0b3-9aec-46ba-a0b1-2523ee42d4ed
+		summarizeBy: none
+		sourceColumn: from
+
+		annotation SummarizationSetBy = Automatic
+
+	column to
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 20143c9c-4cb1-45c7-8a6f-6cc3b9148e83
+		summarizeBy: none
+		sourceColumn: to
+
+		annotation SummarizationSetBy = Automatic
+
+	column pic
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 0030bad3-7ac0-460e-bf85-f7e0ef1becf4
+		summarizeBy: none
+		sourceColumn: pic
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ab028375-fff3-442f-ad9f-17f89348e0ee
+		summarizeBy: none
+		sourceColumn: date_created
+
+		variation Variation
+			isDefault
+			relationship: f99d5134-af6b-4bc4-858e-f90a66ba77f7
+			defaultHierarchy: LocalDateTable_6fd8e5a3-e666-4591-a963-82b520080431.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column eta
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 39521a23-66fa-4229-b3e4-c38d99ad8624
+		summarizeBy: none
+		sourceColumn: eta
+
+		variation Variation
+			isDefault
+			relationship: 8b5ec6eb-d563-4a11-8629-d68ca72e08a2
+			defaultHierarchy: LocalDateTable_c6ce3016-8c7e-4d14-a2a0-e3d03fe6ceb5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_co
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: cda0ade2-6b2d-42a8-87fe-7c37c77b7176
+		summarizeBy: none
+		sourceColumn: shipping_co
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_type
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: b2617228-3f23-4e19-b3bd-e64e1d659382
+		summarizeBy: none
+		sourceColumn: shipping_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipped_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 946874c3-3ce2-4c0f-b5a7-cbc1d628cf17
+		summarizeBy: none
+		sourceColumn: shipped_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty_shipped
+		dataType: double
+		sourceProviderType: double
+		lineageTag: a1cf99d5-96ad-4525-a0cc-8626fe77d05b
+		summarizeBy: sum
+		sourceColumn: qty_shipped
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column type
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 29e6e889-2ef5-4cdf-9836-9f838930c308
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 4d194f68-a7e9-4a86-825e-5f7fe2e4550f
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column received_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2a89c247-0c1d-4cc0-a14e-414f4b114ba8
+		summarizeBy: none
+		sourceColumn: received_date
+
+		variation Variation
+			isDefault
+			relationship: 70e76ce7-05b8-4cba-a9b2-956130f5be2b
+			defaultHierarchy: LocalDateTable_d64d8ad0-bec8-4939-a51b-e2cc556a78d8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty_received
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 3e069576-8644-4b46-b4b7-a228e42d853c
+		summarizeBy: sum
+		sourceColumn: qty_received
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lead_time
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ed28bc3-32c7-4d38-ab85-57e8a5f8ee8e
+		summarizeBy: sum
+		sourceColumn: lead_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipped_ontime
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d232c4b-a5c0-40f6-a84c-9603f81bf1b7
+		summarizeBy: sum
+		sourceColumn: shipped_ontime
+
+		annotation SummarizationSetBy = Automatic
+
+	partition public_tl_processed = m
+		mode: import
+		queryGroup: neon
+		source =
+				let
+				    Source = PostgreSQL.Database("pg.eu-central-1-aws.motherduck.com", "lake"),
+				    public_raw_transfer_list = Source{[Schema="daily",Item="tl_processed"]}[Data],
+				  #"Removed Columns" = Table.RemoveColumns(public_raw_transfer_list, {"ogc_fid"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

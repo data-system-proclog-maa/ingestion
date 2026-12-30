@@ -1,0 +1,75 @@
+table cf_cms_dim_contract
+	lineageTag: 4f3cfcae-56c1-4e8a-9dd3-2fa037f1ef95
+
+	column contract_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 62459f41-783e-43a6-a613-015294325950
+		summarizeBy: none
+		sourceColumn: contract_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_id
+		dataType: string
+		lineageTag: f737bc47-fd0d-4c16-bf64-2ba6bb85d253
+		summarizeBy: none
+		sourceColumn: contract_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_number
+		dataType: string
+		lineageTag: e71fe233-98d8-4122-9c8f-b43f675b5101
+		summarizeBy: none
+		sourceColumn: contract_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: 29f96ecb-7690-45db-868b-9134458acb8c
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_type
+		dataType: string
+		lineageTag: cca3b2e7-e44b-47e8-a74a-b5441b44315d
+		summarizeBy: none
+		sourceColumn: contract_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column parent_id
+		dataType: string
+		lineageTag: 5689319c-0e93-4dcc-82da-42ff9e7a59b7
+		summarizeBy: none
+		sourceColumn: parent_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column amendment_of_parent_id
+		dataType: string
+		lineageTag: 38e6d5eb-93e5-4b2c-a4b2-0bccf392707f
+		summarizeBy: none
+		sourceColumn: amendment_of_parent_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cf_cms_dim_contract = m
+		mode: import
+		queryGroup: cloudflare_cms
+		source =
+				let
+				  Source = cf_cms,
+				  Navigation = Source[dim_contract],
+				  #"Converted to table" = Table.FromList(Navigation, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				  #"Expanded Column1" = Table.ExpandRecordColumn(#"Converted to table", "Column1", {"contract_sk", "contract_id", "contract_number", "title", "contract_type", "parent_id", "amendment_of_parent_id"}, {"contract_sk", "contract_id", "contract_number", "title", "contract_type", "parent_id", "amendment_of_parent_id"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Expanded Column1", {{"contract_sk", Int64.Type}, {"contract_id", type text}, {"contract_number", type text}, {"title", type text}, {"contract_type", type text}, {"parent_id", type text}, {"amendment_of_parent_id", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

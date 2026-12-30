@@ -1,0 +1,44 @@
+table cf_cms_dim_status
+	lineageTag: 754e01e8-505a-4ad3-8a20-21ade94f85e5
+
+	column status_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: f2e6a41c-f39f-429a-aaa4-f7cf44e4dd82
+		summarizeBy: none
+		sourceColumn: status_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 03dd5871-f5b9-4af4-a6b0-97023e8ded92
+		summarizeBy: none
+		sourceColumn: status_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_name
+		dataType: string
+		lineageTag: e0cae409-319c-41fb-9930-d054a7839581
+		summarizeBy: none
+		sourceColumn: status_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cf_cms_dim_status = m
+		mode: import
+		queryGroup: cloudflare_cms
+		source =
+				let
+				  Source = cf_cms,
+				  Navigation = Source[dim_status],
+				  #"Converted to table" = Table.FromList(Navigation, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				  #"Expanded Column1" = Table.ExpandRecordColumn(#"Converted to table", "Column1", {"status_sk", "status_id", "status_name"}, {"status_sk", "status_id", "status_name"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Expanded Column1", {{"status_sk", Int64.Type}, {"status_id", Int64.Type}, {"status_name", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

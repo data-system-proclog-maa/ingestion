@@ -1,0 +1,165 @@
+table _Measures
+	lineageTag: 47d34278-964f-4ff3-8485-3f81d2bf6c41
+
+	measure 'Latest Content' = ```
+			
+			VAR LatestDate = 
+			    CALCULATE(
+			        MAX(cf_cms_fact_contract_update[update_date])
+			    )
+			RETURN
+			    CALCULATE(
+			        MAX(cf_cms_fact_contract_update[content]),
+			        cf_cms_fact_contract_update[update_date] = LatestDate
+			    )
+			```
+		lineageTag: eca00aaa-5b2d-4e85-8d60-971ddec673bd
+
+	measure 'Latest Date' = ```
+			
+			    CALCULATE(
+			        MAX(cf_cms_fact_contract_update[update_date])
+			    )
+			```
+		formatString: General Date
+		lineageTag: fc5cba83-9579-4d76-897f-cd2039075560
+
+	measure dim_destination =
+			
+			DISTINCT(
+			    UNION(
+			        SELECTCOLUMNS(gs_logistic_seafreight, "cleaned_destinasi", gs_logistic_seafreight[cleaned_destinasi]),
+			        SELECTCOLUMNS(gs_logistic_airfreight, "cleaned_destinasi", gs_logistic_airfreight[Destinasi])
+			    )
+			)
+		lineageTag: 28ef1fc1-6bf1-40bc-9429-466b887e2977
+
+	measure 'Shipment Count' =
+			
+			CALCULATE(
+			    COUNT(gs_logistic_seafreight[Detail Barang]),
+			    NOT ISBLANK(gs_logistic_seafreight[ETD])
+			)
+		lineageTag: 206616ea-e7e4-4389-9ca8-c6bc723c7f2d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Volume = ```
+			
+			    SUM(gs_logistic_seafreight[M3/KG/UNIT.CONTAINER])
+			
+			```
+		lineageTag: aeea002e-0fcc-4ee8-8f7c-31cc40f1b0e0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PO Count by Receive PO Date' =
+			
+			CALCULATE (
+			    COUNT ( 'public_po_processed'[po_number] ),
+			    USERELATIONSHIP ( 'dim_date'[date], 'public_po_processed'[receive_po_date] )
+			)
+		formatString: 0
+		lineageTag: d5f6f5f1-208b-4795-84bd-f28c46cb6cd4
+
+	measure 'PO Value by Receive PO Date' =
+			
+			CALCULATE (
+			    SUM ( 'public_po_processed'[po_sub_total] ),
+			    USERELATIONSHIP ( 'dim_date'[date], 'public_po_processed'[receive_po_date] )
+			)
+		lineageTag: ae98c7c6-851c-42d1-99f6-77258a3a11fb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Shipment Count v2' =
+			
+			CALCULATE(
+			    COUNT(gs_logistic_seafreight_merged[ETB]),
+			    NOT ISBLANK(gs_logistic_seafreight_merged[ETD])
+			)
+		formatString: 0
+		lineageTag: ff45b65b-be0d-4d72-9a30-84ab86e5df67
+
+	measure 'Volume v2' = ```
+			
+			    SUM(gs_logistic_seafreight_merged[qty])
+			
+			```
+		lineageTag: f419bd4b-880b-4660-8598-f940811dd555
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Fix Price Percentage' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        COUNT('public_po_processed'[item_name]),
+			        'public_po_processed'[requisition_type] = "Contract (Fix Price)"
+			    ),
+			    CALCULATE(
+			        COUNT('public_po_processed'[item_name]),
+			        'public_po_processed'[requisition_type] IN {
+			            "General",
+			            "Contract (Fix Price)"
+			        }
+			    ),
+			    0
+			)
+		formatString: 0%;-0%;0%
+		lineageTag: f001e1c1-8cc4-4f96-acd2-c020d5a45836
+
+	measure 'Fix Price Value Percentage' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        SUM('public_po_processed'[po_sub_total]),
+			        'public_po_processed'[requisition_type] = "Contract (Fix Price)",
+			        'public_po_processed'[item_category] <> "Solar"
+			    ),
+			    CALCULATE(
+			        SUM('public_po_processed'[po_sub_total]),
+			        'public_po_processed'[requisition_type] IN {
+			            "General",
+			            "Contract (Fix Price)"
+			        },
+			        'public_po_processed'[item_category] <> "Solar"
+			    ),
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 51e401cc-b4a3-4851-8712-2897aba26c98
+
+	measure 'PO Count' =
+			
+			SUMX(
+			    VALUES('public_po_processed'[requisition_type]),
+			    IF(
+			        'public_po_processed'[requisition_type] = "Consignment",
+			        CALCULATE(
+			            DISTINCTCOUNT('public_po_processed'[po_number])
+			        ),
+			        CALCULATE(
+			            COUNT('public_po_processed'[po_number])
+			        )
+			    )
+			)
+		formatString: 0
+		lineageTag: 8d9de86a-221b-4c2f-baf1-81ed5fb13191
+
+	column x
+		isHidden
+		formatString: 0
+		lineageTag: 73ca6635-dae0-4f80-975c-78613f45c1ed
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [x]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = DATATABLE("x", INTEGER, {{0}})
+
+	annotation PBI_Id = 3fc735a96f874c75a0e81031f17cf302
+

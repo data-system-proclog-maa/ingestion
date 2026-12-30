@@ -1,0 +1,44 @@
+table cf_cms_dim_categories
+	lineageTag: 46534371-752a-40f8-adfa-6b32e26a9c7b
+
+	column category_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e313700-c588-4174-83f9-6ef62efe0c1b
+		summarizeBy: none
+		sourceColumn: category_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b0361bc7-090b-4a6e-9986-413d77d8abe7
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name
+		dataType: string
+		lineageTag: ff84e4f9-3526-4789-88a5-cc4037936d18
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cf_cms_dim_categories = m
+		mode: import
+		queryGroup: cloudflare_cms
+		source =
+				let
+				  Source = cf_cms,
+				  Navigation = Source[dim_categories],
+				  #"Converted to table" = Table.FromList(Navigation, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				  #"Expanded Column1" = Table.ExpandRecordColumn(#"Converted to table", "Column1", {"category_sk", "category_id", "category_name"}, {"category_sk", "category_id", "category_name"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Expanded Column1", {{"category_sk", Int64.Type}, {"category_id", Int64.Type}, {"category_name", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,59 @@
+table cf_cms_dim_holiday
+	lineageTag: 8071d06a-87e1-47cc-b20f-012fd277881b
+
+	column holiday_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 46625c1b-b538-4703-847a-5ae2bf5be2b0
+		summarizeBy: sum
+		sourceColumn: holiday_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column holiday_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c40195bb-7319-420d-b8f5-2d9d878a35c6
+		summarizeBy: none
+		sourceColumn: holiday_date
+
+		variation Variation
+			isDefault
+			relationship: 9bcaeadc-835e-400b-b4c3-acef158decd3
+			defaultHierarchy: LocalDateTable_bb389d2e-57d8-4e2a-9a7f-34a6783cb327.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column description
+		dataType: string
+		lineageTag: e995358c-a944-4c90-b3f7-19aee0896c77
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column holiday_type
+		dataType: string
+		lineageTag: 5ae4b0d7-ebed-47a7-a1da-c06bb4f9fdb2
+		summarizeBy: none
+		sourceColumn: holiday_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cf_cms_dim_holiday = m
+		mode: import
+		queryGroup: cloudflare_cms
+		source =
+				let
+				  Source = cf_cms,
+				  Navigation = Source[dim_holiday],
+				  #"Converted to table" = Table.FromList(Navigation, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				  #"Expanded Column1" = Table.ExpandRecordColumn(#"Converted to table", "Column1", {"holiday_sk", "holiday_date", "description", "holiday_type"}, {"holiday_sk", "holiday_date", "description", "holiday_type"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Expanded Column1", {{"holiday_sk", Int64.Type}, {"holiday_date", type date}, {"description", type text}, {"holiday_type", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,52 @@
+table cf_cms_dim_division
+	lineageTag: 1b5ed55c-b1a2-4c08-b3bb-880ed8ce89b4
+
+	column division_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: d30a573f-2b8f-427c-ba70-0a1aef743a91
+		summarizeBy: none
+		sourceColumn: division_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column division_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 95c0b0a2-cb7e-45c3-91ca-ba4979f42569
+		summarizeBy: none
+		sourceColumn: division_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column division_name
+		dataType: string
+		lineageTag: eaa07f8c-1c22-41f6-a477-a08356a4cf61
+		summarizeBy: none
+		sourceColumn: division_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column division_code
+		dataType: string
+		lineageTag: b4cbc0b0-4a82-4b85-b1d3-5f78390de663
+		summarizeBy: none
+		sourceColumn: division_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cf_cms_dim_division = m
+		mode: import
+		queryGroup: cloudflare_cms
+		source =
+				let
+				  Source = cf_cms,
+				  Navigation = Source[dim_division],
+				  #"Converted to table" = Table.FromList(Navigation, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				  #"Expanded Column1" = Table.ExpandRecordColumn(#"Converted to table", "Column1", {"division_sk", "division_id", "division_name", "division_code"}, {"division_sk", "division_id", "division_name", "division_code"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Expanded Column1", {{"division_sk", Int64.Type}, {"division_id", Int64.Type}, {"division_name", type text}, {"division_code", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

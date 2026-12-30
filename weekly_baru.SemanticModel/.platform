@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "weekly_baru"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7cc09d26-80f8-41cd-80d8-3d84caa92d39"
+  }
+}

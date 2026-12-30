@@ -1,0 +1,223 @@
+table in_process
+	lineageTag: cc76c4f2-66bd-47fd-809d-6ebbd847d9bd
+
+	column requisition_number
+		lineageTag: 38c6dfd5-25c1-4df0-b583-c58a6a776ce0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [requisition_number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_name
+		lineageTag: 1e40fe27-91dc-4112-b33d-4e129c7ec39b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [item_name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column procurement_loc
+		lineageTag: b6dac2d4-0f98-4404-88b7-670ee1ef1a7d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [procurement_loc]
+
+		annotation SummarizationSetBy = Automatic
+
+	column requisition_sub_total
+		lineageTag: 6783900a-a5f4-4630-8155-1543988bd0ff
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [requisition_sub_total]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column categorymerged
+		lineageTag: 6230e64d-4af4-42fd-8d39-e120ba072ab2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [categorymerged]
+
+		annotation SummarizationSetBy = Automatic
+
+	column requisition_approved_date
+		formatString: General Date
+		lineageTag: d3da3dfd-cbb3-4a54-9678-402f05835158
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [requisition_approved_date]
+
+		variation Variation
+			isDefault
+			relationship: 35c022e1-31c6-488d-a72a-e76063809091
+			defaultHierarchy: LocalDateTable_ab309ed3-d80a-419f-9189-81d606deec8e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column requisition_status
+		lineageTag: bd826ef4-aa27-4561-946e-a2e33aa998ac
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [requisition_status]
+
+		annotation SummarizationSetBy = Automatic
+
+	column requisition_type
+		lineageTag: 6d0838dd-6c61-4de7-b5ba-842038cac832
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [requisition_type]
+
+		annotation SummarizationSetBy = Automatic
+
+	column department
+		lineageTag: 80162098-2fa9-45e1-95dc-40daf83cfe88
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [department]
+
+		annotation SummarizationSetBy = Automatic
+
+	column progress_status
+		lineageTag: 0fa09d7b-b256-4c2d-978e-25d151bbb020
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [progress_status]
+
+		annotation SummarizationSetBy = Automatic
+
+	column procurement_name
+		lineageTag: 21222617-947c-42e2-be31-1d3e060bef24
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [procurement_name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column urgent
+		lineageTag: 13d7c1da-a705-4263-a9a3-60f204c22971
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [urgent]
+
+		annotation SummarizationSetBy = Automatic
+
+	column routine
+		lineageTag: d0235962-8779-45be-ba02-436cea98f29d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [routine]
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_days
+		formatString: 0
+		lineageTag: b51adf0f-198f-4f03-a20f-b2aa0324f444
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [aging_days]
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_update
+		lineageTag: f81c8000-9453-43e4-8668-a07cba76c10f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [status_update]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column aging_category
+		lineageTag: 5f4c90fe-bfc1-4435-ab2f-7c3606db2de8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [aging_category]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition in_process = calculated
+		mode: import
+		source =
+				
+				VAR BaseTable =
+				    UNION(
+				        -- All rows from RFM, excluding specified departments
+				        SELECTCOLUMNS(
+				            FILTER(
+				                public_rfm_processed,
+				                NOT CONTAINSSTRING(LOWER(public_rfm_processed[project]), "consignment")
+				                    && NOT CONTAINSSTRING(LOWER(public_rfm_processed[project]), "import")
+				                    && NOT CONTAINSSTRING(LOWER(public_rfm_processed[project]), "titipan")
+				            ),
+				            "requisition_number", public_rfm_processed[requisition_number],
+				            "item_name", public_rfm_processed[item_name],
+				            "procurement_loc", public_rfm_processed[procurement_loc],
+				            "requisition_sub_total", public_rfm_processed[requisition_sub_total],
+				            "categorymerged", public_rfm_processed[categorymerged],
+				            "requisition_approved_date", public_rfm_processed[requisition_approved_date],
+				            "requisition_status", public_rfm_processed[requisition_status],
+				            "requisition_type", public_rfm_processed[requisition_type],
+				            "department", public_rfm_processed[project],
+				            "progress_status", public_rfm_processed[progress_status],
+				            "procurement_name", public_rfm_processed[procurement_name],
+				            "urgent", public_rfm_processed[urgent],
+				            "routine", public_rfm_processed[routine],
+				            "status_update", DATEVALUE(public_rfm_processed[status_update_date]),
+				            "aging_days",
+				                DATEDIFF(
+				                    public_rfm_processed[requisition_approved_date],
+				                    TODAY(),
+				                    DAY
+				                )
+				        ),
+				
+				        -- Only Open rows from PO, excluding specified departments
+				        SELECTCOLUMNS(
+				            FILTER(
+				                public_po_processed,
+				                public_po_processed[po_status] = "Open"
+				                    && NOT CONTAINSSTRING(LOWER(public_po_processed[department]), "consignment")
+				                    && NOT CONTAINSSTRING(LOWER(public_po_processed[department]), "import")
+				                    && NOT CONTAINSSTRING(LOWER(public_po_processed[department]), "titipan")
+				            ),
+				            "requisition_number", public_po_processed[requisition_number],
+				            "item_name", public_po_processed[item_name],
+				            "procurement_loc", public_po_processed[procurement_loc],
+				            "requisition_sub_total", public_po_processed[requisition_subtotal],
+				            "categorymerged", public_po_processed[categorymerged],
+				            "requisition_approved_date", public_po_processed[requisition_approved_date],
+				            "requisition_status", "Approved",
+				            "requisition_type", public_po_processed[requisition_type],
+				            "department", public_po_processed[department],
+				            "progress_status", public_po_processed[req_progress_status],
+				            "procurement_name", public_po_processed[procurement_name],
+				            "urgent", public_po_processed[urgent],
+				            "routine", public_po_processed[routine],
+				            "status_update", BLANK(),
+				            "aging_days",
+				                DATEDIFF(
+				                    public_po_processed[requisition_approved_date],
+				                    TODAY(),
+				                    DAY
+				                )
+				        )
+				    )
+				
+				RETURN
+				    ADDCOLUMNS(
+				        BaseTable,
+				        "aging_category",
+				            IF(
+				                [aging_days] <= 5,
+				                "<= 5 Days",
+				                "> 5 Days"
+				            )
+				    )
+
+	annotation PBI_Id = ba52216fafa942c0aa33d5437e1abe5b
+

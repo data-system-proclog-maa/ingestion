@@ -1,0 +1,52 @@
+table cf_cms_dim_pt
+	lineageTag: 6c99ca0f-f4bd-4515-abf3-e3cacdad03a0
+
+	column pt_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 99d4ed78-5c49-454f-9b8b-9393b39e205e
+		summarizeBy: none
+		sourceColumn: pt_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column pt_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b83e1fc-5007-42a5-9dd0-055374fad5d0
+		summarizeBy: none
+		sourceColumn: pt_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column pt_name
+		dataType: string
+		lineageTag: 8db63ff1-7d20-431a-af71-78b96c078d80
+		summarizeBy: none
+		sourceColumn: pt_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column pt_code
+		dataType: string
+		lineageTag: 57c483f9-5ea5-4817-bd06-1bf3dd4f8c89
+		summarizeBy: none
+		sourceColumn: pt_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cf_cms_dim_pt = m
+		mode: import
+		queryGroup: cloudflare_cms
+		source =
+				let
+				  Source = cf_cms,
+				  Navigation = Source[dim_pt],
+				  #"Converted to table" = Table.FromList(Navigation, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				  #"Expanded Column1" = Table.ExpandRecordColumn(#"Converted to table", "Column1", {"pt_sk", "pt_id", "pt_name", "pt_code"}, {"pt_sk", "pt_id", "pt_name", "pt_code"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Expanded Column1", {{"pt_sk", Int64.Type}, {"pt_id", Int64.Type}, {"pt_name", type text}, {"pt_code", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

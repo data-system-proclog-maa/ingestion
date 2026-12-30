@@ -4,7 +4,7 @@ from core.config import dailyConfig
 # Server-side "Print to Excel" generation for the full PO list can take
 # several minutes; the default 30s click timeout and an earlier 5min wait
 # were both too short.
-PO_EXPORT_TIMEOUT_MS = 900000  # 15 minutes
+PO_EXPORT_TIMEOUT_MS =600000  # 10 inutes
 
 def login_to_cps(page, config=dailyConfig):
     print("logging in to cps...")

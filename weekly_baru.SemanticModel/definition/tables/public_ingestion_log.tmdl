@@ -1,0 +1,35 @@
+table public_ingestion_log
+	lineageTag: 65bf8b21-52b9-4e60-9386-b078d1a318fa
+
+	column date_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 69d1b984-3c61-40d6-92a7-0a23d0753277
+		summarizeBy: none
+		sourceColumn: date_updated
+
+		variation Variation
+			isDefault
+			relationship: 1bfe3f5f-0c17-4849-8e77-61fc40c813b4
+			defaultHierarchy: LocalDateTable_714fb240-841f-4b9f-92d1-2c040a08a1ac.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition public_ingestion_log = m
+		mode: import
+		queryGroup: neon
+		source = ```
+				let
+				    Source = PostgreSQL.Database("pg.eu-central-1-aws.motherduck.com", "lake"),
+				    public_raw_transfer_list = Source{[Schema="daily",Item="ingestion_log"]}[Data],
+				    #"Changed column type" = Table.TransformColumnTypes(
+				        public_raw_transfer_list, 
+				        {{"date_updated", type datetime}}, 
+				        "en-GB"
+				    )
+				in
+				    #"Changed column type"
+				```
+
+	annotation PBI_ResultType = Table
+

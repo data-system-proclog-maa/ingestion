@@ -1,0 +1,263 @@
+table cf_cms_fact_contract
+	lineageTag: 2e334c49-93d6-4c91-8b71-8dd6b6b7c856
+
+	column fact_contract_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1117227f-0016-4562-beeb-f78e6223b2e6
+		summarizeBy: sum
+		sourceColumn: fact_contract_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: dad44467-b219-4094-82cf-d09cc29fd8c8
+		summarizeBy: none
+		sourceColumn: contract_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column pt_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: c60d9bd9-4610-43f5-a9c1-24cb794b2844
+		summarizeBy: none
+		sourceColumn: pt_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fd7c95b-a38d-4b9f-bd48-847e05f9affd
+		summarizeBy: none
+		sourceColumn: category_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column division_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: d3b4ff01-d1bd-4cd7-9e52-8bf88bd82995
+		summarizeBy: none
+		sourceColumn: division_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 7eb19b82-5d20-4c08-b9e0-f0ab2dbbd5c2
+		summarizeBy: none
+		sourceColumn: status_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column effective_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1c36b245-2115-4e18-b7e9-e4aaac26dfe2
+		summarizeBy: none
+		sourceColumn: effective_date
+
+		variation Variation
+			isDefault
+			relationship: 6f144e54-ecc0-47c8-a5f1-2ec26f9e50dc
+			defaultHierarchy: LocalDateTable_ea5e0571-1e9e-48f2-b57f-e78a6152c55b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column expiry_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 093664a1-dc5a-4132-8798-de40252071c7
+		summarizeBy: none
+		sourceColumn: expiry_date
+
+		variation Variation
+			isDefault
+			relationship: 6d3fc5a0-056a-4628-af9f-ccf6da0a7f7c
+			defaultHierarchy: LocalDateTable_2bdb4009-079f-459b-b530-3734e6c3e95f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column final_contract_amount
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d4df392-46a1-4405-a7af-37ce78dc2a48
+		summarizeBy: sum
+		sourceColumn: final_contract_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_saving
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e0045dc-e158-439f-8574-954f3f6dbde0
+		summarizeBy: sum
+		sourceColumn: cost_saving
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_on_hold
+		dataType: int64
+		formatString: 0
+		lineageTag: d48187a6-dbd8-4910-b4e8-e5762cbbf70e
+		summarizeBy: sum
+		sourceColumn: is_on_hold
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_anticipated
+		dataType: int64
+		formatString: 0
+		lineageTag: 849c7462-559a-40bd-8659-c8249df9dac5
+		summarizeBy: sum
+		sourceColumn: is_anticipated
+
+		annotation SummarizationSetBy = Automatic
+
+	column sounding_from_user_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1d850257-e16b-4633-80b1-d54632b907f5
+		summarizeBy: none
+		sourceColumn: sounding_from_user_date
+
+		variation Variation
+			isDefault
+			relationship: 34616801-debb-488c-a864-a9fd490572f1
+			defaultHierarchy: LocalDateTable_9b77f928-a555-4ca7-85e4-fc81734a9edd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column start_working_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3bf92e87-afdb-4455-9e60-319c4bc01338
+		summarizeBy: none
+		sourceColumn: start_working_date
+
+		variation Variation
+			isDefault
+			relationship: 5d849824-03bd-4ebb-a62d-28fbf1c85115
+			defaultHierarchy: LocalDateTable_8f19f9a5-9bc2-47d6-b0e8-0fefd12a0b6c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_current
+		dataType: int64
+		formatString: 0
+		lineageTag: fe32bf54-7fe1-4184-b429-759e11b8f97d
+		summarizeBy: sum
+		sourceColumn: is_current
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by
+		dataType: string
+		lineageTag: fa339ad4-13d1-4793-b523-f8379b7fd0af
+		summarizeBy: none
+		sourceColumn: created_by
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_open_ended
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b0c0528-53c1-4d82-a5a6-a2c06c60240d
+		summarizeBy: sum
+		sourceColumn: is_open_ended
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_hidden
+		dataType: int64
+		formatString: 0
+		lineageTag: b946807a-0850-4669-8b05-d127fc55e428
+		summarizeBy: sum
+		sourceColumn: is_hidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_step
+		dataType: string
+		lineageTag: db6e5a94-705d-4132-82f9-1678ae319156
+		summarizeBy: none
+		sourceColumn: current_step
+
+		annotation SummarizationSetBy = Automatic
+
+	column activated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2dcd5c30-98aa-42c8-8358-e381ef0653f3
+		summarizeBy: none
+		sourceColumn: activated_at
+
+		variation Variation
+			isDefault
+			relationship: d1eb112f-c522-4f99-a8b0-588ef2004c22
+			defaultHierarchy: LocalDateTable_ffbbd2b6-146b-46f8-bf59-df1e87034445.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column department_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fbf0918-3689-4395-b7cb-edc65386b6dd
+		summarizeBy: none
+		sourceColumn: department_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column selection_type_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: d8052491-79b2-43ce-8e92-be9dd5e948d2
+		summarizeBy: none
+		sourceColumn: selection_type_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column cr_received_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3bff74d0-5b75-4d03-b26d-f4b43988a017
+		summarizeBy: none
+		sourceColumn: cr_received_date
+
+		variation Variation
+			isDefault
+			relationship: 945d59a7-8a32-4351-9997-e49ac812eb4a
+			defaultHierarchy: LocalDateTable_a00f159d-5a07-466a-bdcd-137520c52e0f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition cf_cms_fact_contract = m
+		mode: import
+		queryGroup: cloudflare_cms
+		source =
+				let
+				  Source = cf_cms,
+				  Navigation = Source[fact_contract],
+				  #"Converted to table" = Table.FromList(Navigation, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				  #"Expanded Column1" = Table.ExpandRecordColumn(#"Converted to table", "Column1", {"fact_contract_id", "contract_sk", "pt_sk", "category_sk", "division_sk", "status_sk", "effective_date", "expiry_date", "final_contract_amount", "cost_saving", "is_on_hold", "is_anticipated", "sounding_from_user_date", "start_working_date", "is_current", "created_by", "is_open_ended", "is_hidden", "current_step", "activated_at", "department_sk", "selection_type_sk", "cr_received_date"}, {"fact_contract_id", "contract_sk", "pt_sk", "category_sk", "division_sk", "status_sk", "effective_date", "expiry_date", "final_contract_amount", "cost_saving", "is_on_hold", "is_anticipated", "sounding_from_user_date", "start_working_date", "is_current", "created_by", "is_open_ended", "is_hidden", "current_step", "activated_at", "department_sk", "selection_type_sk", "cr_received_date"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Expanded Column1", {{"fact_contract_id", Int64.Type}, {"contract_sk", Int64.Type}, {"pt_sk", Int64.Type}, {"category_sk", Int64.Type}, {"division_sk", Int64.Type}, {"status_sk", Int64.Type}, {"effective_date", type date}, {"expiry_date", type date}, {"final_contract_amount", Int64.Type}, {"cost_saving", Int64.Type}, {"is_on_hold", Int64.Type}, {"is_anticipated", Int64.Type}, {"sounding_from_user_date", type date}, {"start_working_date", type date}, {"is_current", Int64.Type}, {"created_by", type text}, {"is_open_ended", Int64.Type}, {"is_hidden", Int64.Type}, {"current_step", type text}, {"activated_at", type datetime}, {"department_sk", Int64.Type}, {"selection_type_sk", Int64.Type}, {"cr_received_date", type date}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

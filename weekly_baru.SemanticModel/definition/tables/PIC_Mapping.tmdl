@@ -1,0 +1,63 @@
+table PIC_Mapping
+	lineageTag: 9577a6c2-10f5-47d1-a2d3-8241f66ef7b6
+
+	column 'PIC Type'
+		lineageTag: e0e04fd1-ae5b-4f49-986c-b0a50fa3ec8e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [PIC Type]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PIC Name'
+		lineageTag: 00b945ad-c5f3-4671-bd8c-864b75480ddf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [PIC Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PIC_Mapping = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "PIC Type", STRING,
+				    "PIC Name", STRING,
+				    {
+				        {"PIC Contract", "Satria Ajidarma"},
+				        {"PIC Contract", "Auriel"},
+				        {"PIC Contract", "Zana Chobita"},
+				        {"PIC Contract", "Satria / Auriel"},
+				
+				        {"PIC HO", "Brian Anugerah"},
+				        {"PIC HO", "Linda / Puji / Syifa Ramadhani"},
+				        {"PIC HO", "Puji Astuti"},
+				        {"PIC HO", "Rizal Agus Fianto"},
+				        {"PIC HO", "Stheven Immanuel"},
+				        {"PIC HO", "Syifa Alifia"},
+				        {"PIC HO", "Syifa Ramadhani Luthfi"},
+				        {"PIC HO", "Linda / Puji / Syifa R / Stheven"},
+				        {"PIC HO", "Syifa Alifia / Syifa Ramadhani"},
+				        {"PIC HO", "Linda Permata Sari"},
+				        {"PIC HO", "Linda / Syifa R"},
+				
+				        {"PIC LAR", "Ady"},
+				        {"PIC LAR", "Fairus / Idhwar"},
+				        {"PIC LAR", "Fairus / Irwan"},
+				        {"PIC LAR", "Fairus Mubakri"},
+				        {"PIC LAR", "Idhwar Dzikri"},
+				        {"PIC LAR", "Irwan"},
+				
+				        {"PIC OBI", "Hadijah Nurul Dwi Aziza"},
+				        {"PIC OBI", "Joko"},
+				        {"PIC OBI", "Rona / Joko"},
+				        {"PIC OBI", "Rona / Victo / Joko"},
+				        {"PIC OBI", "Rona / Victo"},
+				        {"PIC OBI", "Rona Justhafist"},
+				        {"PIC OBI", "Victo"}
+				    }
+				)
+
+	annotation PBI_Id = 5947de08e3654963a6367193ad9f7e07
+

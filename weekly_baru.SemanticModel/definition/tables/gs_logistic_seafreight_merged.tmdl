@@ -1,0 +1,126 @@
+table gs_logistic_seafreight_merged
+	lineageTag: da83b848-f3f2-400d-bee2-ceda0411e559
+
+	column Keberangkatan
+		lineageTag: e54bef26-b6fc-47aa-983b-0dd3452f36e6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Keberangkatan]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Destinasi
+		lineageTag: 419cfc84-79fe-493b-91da-98534d862fa5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Destinasi]
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty
+		lineageTag: f860a92e-ded3-45ed-af84-7c531a8f2c68
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [qty]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UoM
+		lineageTag: 66aeb7be-4d23-4930-bb64-56a2f039c210
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [UoM]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETB
+		formatString: General Date
+		lineageTag: f9ddf488-f330-4adc-b049-548a4c0994b5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ETB]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETD
+		lineageTag: d0bebb48-547b-4654-9ac7-f34c0e6f529c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [ETD]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Detail Barang'
+		lineageTag: df8e107e-7f28-4051-aa6c-416d5aec1869
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Detail Barang]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tgl Keluar Gudang'
+		lineageTag: 8ab8f4d8-0760-422f-9ba2-e993b5130821
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tgl Keluar Gudang]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kapal
+		lineageTag: 3c8b6f81-2b1e-48d6-93af-99b63113b168
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Kapal]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vendor
+		lineageTag: ecfb0b38-ef65-4ea9-b547-ad4c2a0fc308
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Vendor]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gs_logistic_seafreight_merged = calculated
+		mode: import
+		source =
+				
+				UNION(
+				    -- All rows from RFM
+				    SELECTCOLUMNS(
+				        gs_logistic_seafreight,
+				        "Detail Barang", gs_logistic_seafreight[Detail Barang],
+				        "Keberangkatan", gs_logistic_seafreight[Keberangkatan],
+				        "Destinasi", gs_logistic_seafreight[Destinasi_Cleaned],
+				        "qty", gs_logistic_seafreight[M3/KG/UNIT.CONTAINER],
+				        "UoM", gs_logistic_seafreight[UoM],
+				        "ETB", gs_logistic_seafreight[ETB],
+				        "Tgl Keluar Gudang", FORMAT(gs_logistic_seafreight[ETB], "dd.mm.yyyy"),
+				        "ETD", gs_logistic_seafreight[ETD],
+				        "Kapal", gs_logistic_seafreight[Kapal],
+				        "Vendor", gs_logistic_seafreight[Vendor]
+				    ),
+				
+				    -- Only Open rows from PO
+				    SELECTCOLUMNS(
+				        cargo_obi_waiting,
+				        "Detail Barang", cargo_obi_waiting[Detail Barang],
+				        "Keberangkatan", cargo_obi_waiting[Keberangkatan],
+				        "Destinasi", cargo_obi_waiting[Destinasi_Cleaned],
+				        "qty", cargo_obi_waiting[M3/KG/UNIT.CONTAINER],
+				        "UoM", cargo_obi_waiting[UoM],
+				        "ETB", cargo_obi_waiting[Tanggal Update],
+				        "Tgl Keluar Gudang", "menunggu kapal",
+				        "ETD", BLANK(),
+				        "Kapal", BLANK(),
+				        "Vendor", BLANK()
+				    )
+				)
+
+	annotation PBI_Id = 810d97aff9984f16bf5999fabb7331da
+

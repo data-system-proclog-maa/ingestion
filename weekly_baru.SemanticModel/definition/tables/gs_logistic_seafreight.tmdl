@@ -1,0 +1,229 @@
+table gs_logistic_seafreight
+	lineageTag: 068bb243-a390-4cf3-b176-fcf8d363d9a7
+
+	column No
+		dataType: int64
+		formatString: 0
+		lineageTag: f95c6bb9-d790-4729-987e-371e3dd6a0ed
+		summarizeBy: sum
+		sourceColumn: No
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Detail Barang'
+		dataType: string
+		lineageTag: e86437c7-4736-4816-af4c-8f3e5b1e9e71
+		summarizeBy: none
+		sourceColumn: Detail Barang
+
+		annotation SummarizationSetBy = Automatic
+
+	column Keberangkatan
+		dataType: string
+		lineageTag: 56dc3c38-aad9-4c4c-8abc-6d94bb4a84a9
+		summarizeBy: none
+		sourceColumn: Keberangkatan
+
+		annotation SummarizationSetBy = Automatic
+
+	column Destinasi
+		dataType: string
+		lineageTag: b9704bea-eab0-4dac-a064-a86a6ed6fdb7
+		summarizeBy: none
+		sourceColumn: Destinasi
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'M3/KG/UNIT.CONTAINER'
+		dataType: double
+		lineageTag: c112bf87-61a4-4afa-b9a2-699538da9d88
+		summarizeBy: sum
+		sourceColumn: M3/KG/UNIT.CONTAINER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Harga
+		dataType: int64
+		formatString: 0
+		lineageTag: 18c9d998-8c0d-49d8-b551-a4719c193e3c
+		summarizeBy: sum
+		sourceColumn: Harga
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Harga'
+		dataType: int64
+		formatString: 0
+		lineageTag: cde27950-beff-4ed9-8431-d0e021d33baf
+		summarizeBy: sum
+		sourceColumn: Total Harga
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kapal
+		dataType: string
+		lineageTag: ab672491-0e6c-458e-bb53-e949742271f4
+		summarizeBy: none
+		sourceColumn: Kapal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vendor
+		dataType: string
+		lineageTag: 433d9254-ed16-4648-84c4-c7ed1ee7f2b0
+		summarizeBy: none
+		sourceColumn: Vendor
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETB
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 254d6b75-e190-42ae-9c54-68db43115d8c
+		summarizeBy: none
+		sourceColumn: ETB
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ETD
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 05e4011c-7e34-466a-9d89-7953ac1911fd
+		summarizeBy: none
+		sourceColumn: ETD
+
+		variation Variation
+			isDefault
+			relationship: 0c7f9b05-2f8a-41b1-96b3-44a5e32cab93
+			defaultHierarchy: LocalDateTable_db44514a-02c5-46b0-8b22-09ccfe56f4a4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ETA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 30a42ef7-8a9b-4a66-857f-2152edeb980d
+		summarizeBy: none
+		sourceColumn: ETA
+
+		variation Variation
+			isDefault
+			relationship: a3110890-d12f-4e8c-a442-6c39f3b5c732
+			defaultHierarchy: LocalDateTable_1904f184-04c0-4f35-b300-40b75e70ddf7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ATA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 375ec3a8-650e-43e8-a41d-dbb658abbd9e
+		summarizeBy: none
+		sourceColumn: ATA
+
+		variation Variation
+			isDefault
+			relationship: 5aa108a7-578d-4c44-a266-47cc89fc0f39
+			defaultHierarchy: LocalDateTable_c7711939-935d-49e6-b01e-395fcab68eb2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ontime
+		dataType: string
+		lineageTag: 33437c70-1932-4650-93bd-3084db635869
+		summarizeBy: none
+		sourceColumn: Ontime
+
+		annotation SummarizationSetBy = Automatic
+
+	column Keterangan
+		dataType: string
+		lineageTag: 14ce08e4-97fb-4c80-bd86-463919b20d7c
+		summarizeBy: none
+		sourceColumn: Keterangan
+
+		annotation SummarizationSetBy = Automatic
+
+	column cleaned_destinasi
+		dataType: string
+		lineageTag: d7762fea-e24e-4dc3-9f40-1607e1d92b3a
+		summarizeBy: none
+		sourceColumn: cleaned_destinasi
+
+		annotation SummarizationSetBy = Automatic
+
+	column UoM
+		dataType: string
+		lineageTag: e810acbd-3ea5-4f5d-9ef2-3f38d6e45ddc
+		summarizeBy: none
+		sourceColumn: UoM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PO Logistik'
+		dataType: string
+		lineageTag: 5b38b9d5-390e-401c-9b86-dc4d45715000
+		summarizeBy: none
+		sourceColumn: PO Logistik
+
+		annotation SummarizationSetBy = Automatic
+
+	column Destinasi_Cleaned
+		dataType: string
+		lineageTag: 76b82302-3aae-4188-a938-f7e53a7fb09b
+		summarizeBy: none
+		sourceColumn: Destinasi_Cleaned
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOC
+		dataType: string
+		lineageTag: f21d7bf7-753d-43ee-9beb-8759f2364dd1
+		summarizeBy: none
+		sourceColumn: LOC
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gs_logistic_seafreight = m
+		mode: import
+		queryGroup: gsheet
+		source = ```
+				let
+				    // 1. Define your GViz URL (Make sure to swap your ID and Sheet Name)
+				    SourceUrl = "https://docs.google.com/spreadsheets/d/1x0VStaJ4EVrZt3A2HlWhlBH8ffjq3giV5SLImz_8S8A/gviz/tq?tqx=out:csv&sheet=Seafreight",
+				    
+				    // 2. Fetch and buffer web content in memory once to prevent MaxConcurrentEvaluations errors
+				    WebData = Binary.Buffer(Web.Contents(SourceUrl)),
+				    
+				    // 3. Parse CSV from buffered binary
+				    ParsedCsv = Csv.Document(WebData, [Delimiter=",", Columns=null, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    
+				    // 4. Promote headers and enforce en-US locale for numeric & date conversions
+				    PromotedHeaders = Table.PromoteHeaders(ParsedCsv, [PromoteAllScalarTypes=true]),
+				    #"Changed column type" = Table.TransformColumnTypes(PromotedHeaders, {{"No", Int64.Type}, {"Detail Barang", type text}, {"Keberangkatan", type text}, {"Destinasi", type text}, {"M3/KG/UNIT.CONTAINER", type number}, {"Harga", Int64.Type}, {"Total Harga", Int64.Type}, {"Kapal", type text}, {"Vendor", type text}, {"ETB", type date}, {"ETD", type date}, {"ETA", type date}, {"ATA", type date}, {"Ontime", type text}, {"Keterangan", type text}, {"UoM", type text}}, "en-US"),
+				
+				    // 5. Keep original "Destinasi" and add "cleaned_destinasi" as a new column
+				    cleaned_destinasi = Table.AddColumn(#"Changed column type", "cleaned_destinasi", each 
+				        if [Destinasi] = null then null
+				        else if Text.Contains([Destinasi], "Laroenai", Comparer.OrdinalIgnoreCase) then "Laroenai" 
+				        else if Text.Contains([Destinasi], "Watu rapa", Comparer.OrdinalIgnoreCase) then "Watu Rapa" 
+				        else if Text.Contains([Destinasi], "Obi", Comparer.OrdinalIgnoreCase) then "Obi" 
+				        else if Text.Contains([Destinasi], "KDI", Comparer.OrdinalIgnoreCase) or Text.Contains([Destinasi], "Kendari", Comparer.OrdinalIgnoreCase) then "Kendari" 
+				        else if Text.Contains([Destinasi], "Sofifi", Comparer.OrdinalIgnoreCase) then "Sofifi" 
+				        else [Destinasi], type text),
+				  #"Changed column type 1" = Table.TransformColumnTypes(cleaned_destinasi, {{"M3/KG/UNIT.CONTAINER", type number}, {"Destinasi_Cleaned", type text}, {"PO Logistik", type text}})
+				in
+				    #"Changed column type 1"
+				```
+
+	annotation PBI_ResultType = Table
+

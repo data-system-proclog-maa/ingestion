@@ -1,0 +1,234 @@
+table airfreight_baru
+	lineageTag: 3766fdfd-c9ee-40c2-8528-9c9399fe4159
+
+	column No
+		dataType: int64
+		formatString: 0
+		lineageTag: 49a23837-9b4c-45ba-bd36-503c3c125670
+		summarizeBy: sum
+		sourceColumn: No
+
+		annotation SummarizationSetBy = Automatic
+
+	column RESI
+		dataType: string
+		lineageTag: 73cd9c4a-2ca5-4033-ac9d-2330a1657e1a
+		summarizeBy: none
+		sourceColumn: RESI
+
+		annotation SummarizationSetBy = Automatic
+
+	column PO
+		dataType: string
+		lineageTag: cd9b3755-7511-405b-8df0-15dd50516be1
+		summarizeBy: none
+		sourceColumn: PO
+
+		annotation SummarizationSetBy = Automatic
+
+	column RFM
+		dataType: string
+		lineageTag: d5b50fc9-353c-4d81-869d-26db2cde425d
+		summarizeBy: none
+		sourceColumn: RFM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Name'
+		dataType: string
+		lineageTag: 392b66c7-d2fe-4407-938c-756c6880cdba
+		summarizeBy: none
+		sourceColumn: Item Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 15507fb5-18cc-48aa-af71-325d23cc7a66
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column PT
+		dataType: string
+		lineageTag: 085f3e7a-26fb-4126-ad60-b5b6117774a7
+		summarizeBy: none
+		sourceColumn: PT
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origin
+		dataType: string
+		lineageTag: eadced23-ac14-43e5-a76a-56f6cc30469b
+		summarizeBy: none
+		sourceColumn: Origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column Destinasi
+		dataType: string
+		lineageTag: c5e08db8-1506-4c27-85b8-e830b9c37256
+		summarizeBy: none
+		sourceColumn: Destinasi
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETD
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: eb50a4b3-c9dd-4e7f-9c18-0cf1c008a641
+		summarizeBy: none
+		sourceColumn: ETD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ETA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8b38c191-b2e6-4531-87c1-9f3142bde646
+		summarizeBy: none
+		sourceColumn: ETA
+
+		variation Variation
+			isDefault
+			relationship: 1c49b203-18e4-46ae-b081-77860b3048fc
+			defaultHierarchy: LocalDateTable_46f82711-8246-43ad-a59f-06651e74f112.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ATA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c2fee79f-7697-433c-8d9f-49ed44e43df0
+		summarizeBy: none
+		sourceColumn: ATA
+
+		variation Variation
+			isDefault
+			relationship: 14d95e87-a3c3-4522-bd6b-e83aafb72736
+			defaultHierarchy: LocalDateTable_f5473d69-0d59-4bd6-870c-8e0aa9e2897b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Vendor
+		dataType: string
+		lineageTag: 8897ba8a-2a44-439d-9e39-478119c5c8c4
+		summarizeBy: none
+		sourceColumn: Vendor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Volume PK'
+		dataType: string
+		lineageTag: 90dcad34-1ced-4ad2-9512-4c5959d2308e
+		summarizeBy: none
+		sourceColumn: Volume PK
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KG (Kilogram)'
+		dataType: double
+		lineageTag: 8153abf5-d577-481e-8971-fae1e9c6ecd3
+		summarizeBy: sum
+		sourceColumn: KG (Kilogram)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Koli
+		dataType: int64
+		formatString: 0
+		lineageTag: 573ddeac-798d-4bc8-bb66-5f06fab14042
+		summarizeBy: sum
+		sourceColumn: Koli
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Harga satuan'
+		dataType: string
+		lineageTag: 8fddf92c-0250-4195-b81f-6e421cdfe268
+		summarizeBy: none
+		sourceColumn: Harga satuan
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Harga'
+		dataType: string
+		lineageTag: e01b1fce-8cf8-4acb-abea-0d8642a6d946
+		summarizeBy: none
+		sourceColumn: Total Harga
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'No Surat Jalan'
+		dataType: string
+		lineageTag: 92cf20f0-2de4-460a-a9df-92aeaab37c26
+		summarizeBy: none
+		sourceColumn: No Surat Jalan
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'No TL'
+		dataType: string
+		lineageTag: 8a504fb0-57c1-4acd-9019-bd7b7ec74907
+		summarizeBy: none
+		sourceColumn: No TL
+
+		annotation SummarizationSetBy = Automatic
+
+	column Keterangan
+		dataType: string
+		lineageTag: 6f033471-78df-4ab3-8f23-f87a1cea3bab
+		summarizeBy: none
+		sourceColumn: Keterangan
+
+		annotation SummarizationSetBy = Automatic
+
+	partition airfreight_baru = m
+		mode: import
+		queryGroup: gsheet
+		source = ```
+				let
+				    // 1. GViz URL
+				    SourceUrl = "https://docs.google.com/spreadsheets/d/1x0VStaJ4EVrZt3A2HlWhlBH8ffjq3giV5SLImz_8S8A/gviz/tq?tqx=out:csv&sheet=airfreight_baru",
+				    
+				    // 2. Buffer web stream
+				    WebData = Binary.Buffer(Web.Contents(SourceUrl)),
+				    
+				    // 3. Parse CSV
+				    ParsedCsv = Csv.Document(WebData, [Delimiter=",", Columns=null, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    
+				    // 4. Promote headers
+				    PromotedHeaders = Table.PromoteHeaders(ParsedCsv, [PromoteAllScalars=true]),
+				    
+				    // 5. Select ONLY the 21 valid columns (discards empty trailing headers)
+				    SelectedCols = Table.SelectColumns(PromotedHeaders, {
+				        "No", "RESI", "PO", "RFM", "Item Name", "Quantity", "PT", "Origin", "Destinasi", 
+				        "ETD", "ETA", "ATA", "Vendor", "Volume PK", "KG (Kilogram)", "Koli", "Harga satuan", 
+				        "Total Harga", "No Surat Jalan", "No TL", "Keterangan"
+				    }, MissingField.Ignore),
+				    
+				    // 6. Safe type conversion with en-US locale for numeric & dates
+				    ChangedType = Table.TransformColumnTypes(SelectedCols, {
+				        {"No", Int64.Type}, {"RESI", type text}, {"PO", type text}, {"RFM", type text}, 
+				        {"Item Name", type text}, {"Quantity", Int64.Type}, {"PT", type text}, {"Origin", type text}, 
+				        {"Destinasi", type text}, {"ETD", type date}, {"ETA", type date}, {"ATA", type date}, 
+				        {"Vendor", type text}, {"Volume PK", type text}, {"KG (Kilogram)", type number}, 
+				        {"Koli", Int64.Type}, {"Harga satuan", type text}, {"Total Harga", type text}, 
+				        {"No Surat Jalan", type text}, {"No TL", type text}, {"Keterangan", type text}
+				    }, "en-US")
+				in
+				    ChangedType
+				```
+
+	annotation PBI_ResultType = Table
+

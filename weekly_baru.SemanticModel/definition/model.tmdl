@@ -1,0 +1,173 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-ID
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup neon
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup cloudflare_solar
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup cloudflare_cms
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup gsheet
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup motherduck
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["public_tl_processed","public_po_processed","dim_date","import_logistic","public_gold_logistics_summary","public_rfm_processed","cf_news","cf_aio","cf_wti","cf_er","cf_brnt","cf_cpo","public_ingestion_log","cf_cms","cf_cms_fact_contract","cf_cms_fact_contract_step","cf_cms_fact_contract_update","cf_cms_dim_contract","cf_cms_dim_vendor","cf_cms_dim_pt","cf_cms_dim_categories","cf_cms_dim_user","cf_cms_dim_division","cf_cms_dim_status","cf_cms_dim_department","cf_cms_dim_selection_type","cf_cms_etl_runs","gs_contract_fix","md_main_data_pbi","gs_contract_breakdown","cf_cms_dim_responsible_party","cf_cms_dim_step_responsible_party","cf_cms_dim_holiday","gs_logistic_seafreight","gs_logistic_airfreight","logistic_destination","airfreight_baru","daily rfm_check","cargo_obi_waiting"]
+
+annotation __LastRPTime = 134424128795098284
+
+annotation PBI_ProTooling = ["WebModelingEdit","DevMode"]
+
+ref table public_tl_processed
+ref table public_po_processed
+ref table DateTableTemplate_256a023c-827d-4713-a775-950b830b795c
+ref table LocalDateTable_6fd8e5a3-e666-4591-a963-82b520080431
+ref table LocalDateTable_c6ce3016-8c7e-4d14-a2a0-e3d03fe6ceb5
+ref table LocalDateTable_d64d8ad0-bec8-4939-a51b-e2cc556a78d8
+ref table LocalDateTable_84c3cd3a-b11a-4495-aee2-8a6d29ee9fd7
+ref table LocalDateTable_b8661a19-daa5-4bad-b770-145b24390de9
+ref table LocalDateTable_29f42059-33cc-43a6-a0f7-6327b17d33b3
+ref table LocalDateTable_84c2868f-62d2-4c55-b4ac-00a1414c5774
+ref table LocalDateTable_f97e2dbc-13c0-4f74-ae93-a1e95a4478fa
+ref table LocalDateTable_6664b597-e50f-49ed-83a4-23e15eda5c72
+ref table LocalDateTable_174fc2eb-1ced-4ef2-80de-a517d2f8064f
+ref table LocalDateTable_acc4be2e-4ca7-455c-a1f5-a2ff553e2d14
+ref table LocalDateTable_15fb59b5-acd3-4432-8abc-16ef9687eb9f
+ref table LocalDateTable_0797b8bb-248f-4c78-91b3-91c718206200
+ref table LocalDateTable_51a386ab-99d8-4f49-9568-f0a51c84ac0e
+ref table LocalDateTable_06b5e888-1800-4645-b2a1-f618f53fc7b5
+ref table dim_date
+ref table LocalDateTable_4accc586-abe3-446e-9772-0b3a336aedc1
+ref table LocalDateTable_588c688d-2b41-4884-a3f6-8bae1b5a84f9
+ref table public_gold_logistics_summary
+ref table LocalDateTable_8e10ff9c-538d-42fe-9e86-2102ff0c148a
+ref table public_rfm_processed
+ref table LocalDateTable_51b8a6c3-3966-48be-86ca-30e3e82739f8
+ref table LocalDateTable_65941348-68ba-4a3a-93e7-bdf52ae43b1a
+ref table LocalDateTable_d35f625d-d163-4a13-8547-6b274b89c941
+ref table LocalDateTable_28bf72be-5e84-48db-81d0-de3465b32aa3
+ref table LocalDateTable_3de8aeb6-7dbb-49a8-b829-0b29d347da3e
+ref table LocalDateTable_30359a24-57e5-431e-a387-6d8158a07838
+ref table LocalDateTable_3454880b-852e-4e19-ab47-df6551297d29
+ref table LocalDateTable_3b769bd3-d518-4543-aa53-37027654e171
+ref table LocalDateTable_2c31dc3e-f79b-4263-8f63-bfea2ccda676
+ref table cf_news
+ref table LocalDateTable_3c7ddc58-d7fb-43db-be60-4afca43d0e04
+ref table LocalDateTable_0aaa3d48-28ac-4221-aa98-cba2d3ee9e43
+ref table cf_wti
+ref table LocalDateTable_7aa8f6e0-088a-405e-8410-9b37c31961ef
+ref table cf_er
+ref table cf_brnt
+ref table LocalDateTable_42ffe04b-ccba-47af-b1a1-59f1873171b3
+ref table cf_cpo
+ref table LocalDateTable_4489094a-3ffc-4678-8dd0-4d16a18e8399
+ref table public_ingestion_log
+ref table LocalDateTable_4a09f3c8-f139-4624-a583-483ab6ced34e
+ref table LocalDateTable_e096b952-1482-4878-8fbd-66654ecad5e3
+ref table LocalDateTable_5d3a3cfa-dc6f-44e6-87bf-6acc86638e12
+ref table LocalDateTable_19d2b2ee-4f35-4540-8014-7ab1d2ef7dbd
+ref table LocalDateTable_ecbc6d32-4db0-4d11-92ef-03843c9975cb
+ref table import_logistic
+ref table LocalDateTable_0530dfa0-e18e-45eb-aad3-f9f1507bbb28
+ref table LocalDateTable_ededd613-1ce4-48da-b153-4938fd37c60f
+ref table LocalDateTable_de2fc107-6a0c-415d-914f-fed9716df963
+ref table LocalDateTable_36a46d5a-dd49-434c-885f-a45f9eb20862
+ref table LocalDateTable_08dcccc9-c5cb-4adb-b227-4f0f10dba0b3
+ref table LocalDateTable_e89dc764-c1f9-42f7-9592-2b2fa8f38709
+ref table LocalDateTable_33869b2b-6b89-45ff-9f0f-3e80fe9208ce
+ref table cf_cms_fact_contract
+ref table LocalDateTable_ea5e0571-1e9e-48f2-b57f-e78a6152c55b
+ref table LocalDateTable_2bdb4009-079f-459b-b530-3734e6c3e95f
+ref table LocalDateTable_9b77f928-a555-4ca7-85e4-fc81734a9edd
+ref table LocalDateTable_8f19f9a5-9bc2-47d6-b0e8-0fefd12a0b6c
+ref table LocalDateTable_ffbbd2b6-146b-46f8-bf59-df1e87034445
+ref table cf_cms_fact_contract_step
+ref table LocalDateTable_7bc26818-d68d-4fdc-b937-14c9f834f65b
+ref table LocalDateTable_5c28c3ac-3d20-46b1-ae9d-1a548d74c242
+ref table cf_cms_dim_contract
+ref table cf_cms_dim_vendor
+ref table cf_cms_dim_pt
+ref table cf_cms_dim_categories
+ref table cf_cms_dim_user
+ref table cf_cms_dim_division
+ref table cf_cms_dim_status
+ref table cf_cms_dim_department
+ref table cf_cms_dim_selection_type
+ref table cf_cms_etl_runs
+ref table LocalDateTable_3dd5bd25-fa14-4fb9-8da8-574d749f2271
+ref table LocalDateTable_fd195c8f-4404-4557-a36f-74424c9bf6da
+ref table LocalDateTable_fd449111-c401-451b-bbea-bc40defc53dc
+ref table gs_contract_fix
+ref table LocalDateTable_eae8f3bf-5503-4296-b927-8dad8574fc04
+ref table LocalDateTable_696ce089-b4dd-4732-90c2-d7920bfc97c1
+ref table LocalDateTable_a00f159d-5a07-466a-bdcd-137520c52e0f
+ref table gs_contract_breakdown
+ref table LocalDateTable_23310aa3-fc65-41d4-93dc-1426cb181c30
+ref table LocalDateTable_eb33f5e8-f5bc-4422-9264-5226dac03c7e
+ref table cf_cms_dim_responsible_party
+ref table LocalDateTable_416a9c96-4d57-4972-bcfe-994b5a54f764
+ref table cf_cms_dim_step_responsible_party
+ref table LocalDateTable_dcfb3af4-2c7e-4ec1-968c-e6f1144d3ef7
+ref table cf_cms_dim_holiday
+ref table LocalDateTable_bb389d2e-57d8-4e2a-9a7f-34a6783cb327
+ref table cf_cms_fact_contract_update
+ref table LocalDateTable_75cf2964-f97a-4b81-bf9b-e60cea7d76a0
+ref table LocalDateTable_17b53c9c-bdb7-4ec1-b93c-047a410577d2
+ref table _Measures
+ref table gs_logistic_seafreight
+ref table LocalDateTable_db44514a-02c5-46b0-8b22-09ccfe56f4a4
+ref table LocalDateTable_1904f184-04c0-4f35-b300-40b75e70ddf7
+ref table LocalDateTable_c7711939-935d-49e6-b01e-395fcab68eb2
+ref table gs_logistic_airfreight
+ref table LocalDateTable_fb58a328-e6e5-4006-a970-acacb331069c
+ref table LocalDateTable_29186ead-3a9c-4f90-bc8c-c58d1943bab4
+ref table LocalDateTable_e26a3504-c008-4d7e-9fe6-1a4580c2aad9
+ref table airfreight_baru
+ref table LocalDateTable_46f82711-8246-43ad-a59f-06651e74f112
+ref table LocalDateTable_f5473d69-0d59-4bd6-870c-8e0aa9e2897b
+ref table 'daily rfm_check'
+ref table LocalDateTable_166c7234-83d6-4d03-b443-c9a12e044e70
+ref table LocalDateTable_3d0bdffa-f01a-4e3d-9a07-243743a2f9ce
+ref table LocalDateTable_03dc60b8-0b62-47f8-865f-c908a2cf8247
+ref table LocalDateTable_1eac1d2f-2eb3-44ae-97d4-f30d414844a3
+ref table LocalDateTable_210fe8da-ee0a-4aa9-b691-f63ab104d447
+ref table LocalDateTable_e2b3049b-9dc7-46f5-abe7-1941a1e1dd92
+ref table LocalDateTable_9c433f42-0894-4267-984d-2be5c510fd50
+ref table LocalDateTable_7293e17e-3545-4e43-b550-f37fc300db70
+ref table LocalDateTable_375e03b2-e8a9-40dc-8acf-e2f973ca31f2
+ref table LocalDateTable_f8e9b60a-94ce-4c53-a20b-14704a7159e6
+ref table LocalDateTable_15329128-e26e-4fa1-befd-854089151f31
+ref table LocalDateTable_7d7c089d-6a2c-4d12-ab49-4bd6bc8b65bf
+ref table LocalDateTable_e4ff1db5-f5d3-4060-b5f3-1952da790495
+ref table LocalDateTable_714fb240-841f-4b9f-92d1-2c040a08a1ac
+ref table LocalDateTable_013592e1-678f-4190-8b4a-b9f9c9e46286
+ref table LocalDateTable_ce8b73b8-1c6f-49fd-b68b-db67a3fe88e2
+ref table LocalDateTable_fe236191-7212-47e9-b64d-82b570fc3f64
+ref table in_process
+ref table LocalDateTable_8c1eba97-3306-4200-a6a0-327e775c4456
+ref table LocalDateTable_fa64d05d-06b5-4534-9d52-cf7afc60b1ba
+ref table cargo_obi_waiting
+ref table LocalDateTable_28b68127-8be0-4610-9b7e-cc0a2f518b76
+ref table gs_logistic_seafreight_merged
+ref table PIC_Mapping
+ref table LocalDateTable_ab309ed3-d80a-419f-9189-81d606deec8e
+ref table LocalDateTable_20485c4c-9410-4d8b-9342-cbd71c38085d
+
+ref cultureInfo en-US
+

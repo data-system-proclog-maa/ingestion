@@ -1,0 +1,237 @@
+expression cf_aio =
+		let
+		    WebData = Binary.Buffer(
+		        Web.Contents(
+		            "https://monitoring.faajaramry.workers.dev",
+		            [
+		                RelativePath = "api/market-summary",
+		                Headers = [
+		                    Authorization = "Bearer api_key_421ju4921nu4189",
+		                    #"Content-Type" = "application/json"
+		                ]
+		            ]
+		        )
+		    ),
+		    Source = Json.Document(WebData)
+		in
+		    Source
+	lineageTag: 00d4cdd5-1898-4681-917d-732688c514d4
+	queryGroup: cloudflare_solar
+
+	annotation PBI_ResultType = Record
+
+expression cf_cms =
+		let
+		    WebData = Binary.Buffer(
+		        Web.Contents(
+		            "https://worker.faajaramry.workers.dev",
+		            [
+		                RelativePath = "api/tables/all",
+		                Headers = [
+		                    Authorization = "Bearer api_key_421ji412ji1ni",
+		                    #"Content-Type" = "application/json"
+		                ]
+		            ]
+		        )
+		    ),
+		    Source = Json.Document(WebData)
+		in
+		    Source
+	lineageTag: 590aed39-ba35-4091-9f98-a8a960523b75
+	queryGroup: cloudflare_cms
+
+	annotation PBI_ResultType = Record
+
+expression md_main_data_pbi =
+		let
+		    // 1. Connect to MotherDuck database
+		    Source = PostgreSQL.Database("pg.eu-central-1-aws.motherduck.com", "lake"),
+		    Navigation = Source{[Schema = "daily", Item = "data_pbi_09"]}[Data],
+		
+		    // 2. First step: Parse strings with timestamps as datetime so they don't throw errors
+		    InitialSchema = Table.TransformColumnTypes(Navigation, {
+		        {"Requisition Type", type text},
+		        {"Item ID", Int64.Type},
+		        {"Item Name", type text},
+		        {"Item Category", type text},
+		        {"Department", type text},
+		        {"Unit", type text},
+		        {"Currency", type text},
+		        {"Exchange Rate", type number},
+		        {"PO Price", type number},
+		        {"Qty Order", type number},
+		        {"PO Disc/Cost", type number},
+		        {"PO Sub Total", type number},
+		        {"Jumlah PPN", type number},
+		        {"Qty Received", type number},
+		        {"PO Receive Location", type text},
+		        {"PO Submit Date", type datetime},
+		        {"PO Required Date", type datetime},
+		        {"PO Approval Date", type datetime},
+		        {"Receive PO Estimation", type datetime},
+		        {"Receive PO Date", type datetime},
+		        {"Qty Handover", type number},
+		        {"Handover Date", type datetime},
+		        {"PO Number", type text},
+		        {"Supplier", type text},
+		        {"Supplier Location", type text},
+		        {"Term of Payment", type text},
+		        {"PO Status", type text},
+		        {"PO Progress Status", type text},
+		        {"Status Update Date", type datetime},
+		        {"Requisition Number", type text},
+		        {"Requisition Date", type datetime},
+		        {"Requisition Submited Date", type datetime},
+		        {"Requisition Approved Date", type datetime},
+		        {"Requisition Required Date", type datetime},
+		        {"Qty Requisition", type number},
+		        {"Requisition Unit Price", type number},
+		        {"Requisition SubTotal", type number},
+		        {"Asset / Non Asset", type text},
+		        {"Cost Saving", type number},
+		        {"Routine", type text},
+		        {"Urgent", type text},
+		        {"Background Needs", type text},
+		        {"Urgent Note", type text},
+		        {"Urgent Cost", type number},
+		        {"Procurement Name", type text},
+		        {"Req Status", type text},
+		        {"Req Progress Status", type text},
+		        {"TL Number", type text},
+		        {"Shipping Type", type text},
+		        {"Created TL Date", type datetime},
+		        {"Qty Shipped", type number},
+		        {"Shipped Date", type datetime},
+		        {"ETA Date", type datetime},
+		        {"TL Qty Received", type number},
+		        {"Received TL Date", type datetime},
+		        {"Location TL Received", type text},
+		        {"Final Destination Location", type text},
+		        {"Remarks", type text},
+		        {"VALUE", type number},
+		        {"UNIQUE COUNT PO", type number},
+		        {"CATEGORYMERGED", type text},
+		        {"LOC", type text},
+		        {"LEAD TIME", type number},
+		        {"URGENT_NORMAL", type text},
+		        {"NORMAL", type text},
+		        {"URGENT2", type text},
+		        {"URGENT*", type text},
+		        {"URGENT_FINALFORLOGBOOK", type text},
+		        {"WILAYAH", type text},
+		        {"PULAU", type text},
+		        {"DEPARTMENT_", type text},
+		        {"DIVISI", type text},
+		        {"SUPPLIER_", type text},
+		        {"TOP", type text},
+		        {"Updated Requisition Approved Date", type datetime},
+		        {"Updated Requisition Required Date", type datetime},
+		        {"Background Update", type text},
+		        {"TIME DATE", type datetime},
+		        {"PR - PO", type number},
+		        {"PO SUB - PO APP", type number},
+		        {"PO - R PO", type number},
+		        {"R-R SITE", type number},
+		        {"PR - PO SUB WD", type number},
+		        {"PO SUB - PO APP WD", type number},
+		        {"RPO-TLC", type number},
+		        {"TLC-SHIP", type number},
+		        {"SHIP-RSITE", type number},
+		        {"REQUISITION_TOTAL", type number},
+		        {"PO_TOTAL", type number},
+		        {"BUDGET", type number},
+		        {"BUDGET%", type number},
+		        {"FARTHEST REQUIRED DATE", type datetime},
+		        {"USED RECEIVE DATE", type datetime},
+		        {"REC", type number},
+		        {"STATUS REC", type text},
+		        {"ON_TIME", type number},
+		        {"LATE", type number},
+		        {"ON_TIME%", type number},
+		        {"LOGISTICAL_PROCESS", type number},
+		        {"RECEIVE_INDICATOR_PO", type number},
+		        {"RECEIVE_PO_STATUS", type text},
+		        {"TL_NUMBER_?", type number},
+		        {"RECEIVE_INDICATOR_LOGISTIC", type number},
+		        {"TL_RECEIVE_INFO", type text},
+		        {"FULLY_RECEIVE_INFO", type number},
+		        {"TRANSFER_ITEM", type text},
+		        {"SHIPPING_TYPE_LAND", type text},
+		        {"SHIPPING_TYPE_SEA", type text},
+		        {"SHIPPING_TYPE_AIR", type text},
+		        {"LOGISTIC_FREIGHT", type text},
+		        {"RECEIVED", type number},
+		        {"NOT_RECEIVED", type number},
+		        {"PO_RECEIVE", type text},
+		        {"JS_SERVICE", type text},
+		        {"ON_TIME%_overall_original", type number},
+		        {"ON_TIME%_original_purchasing", type number},
+		        {"ON_TIME%_logistic", type number},
+		        {"Final_ItemID", Int64.Type},
+		        {"Purchasing_Duration", type number},
+		        {"STATUS_Purchasing", type text},
+		        {"ON_TIME_Purchasing", type number},
+		        {"LATE_Purchasing", type number},
+		        {"ON_TIME%_Purchasing", type number},
+		        {"_Routine", type text},
+		        {"Total_Logistic_Lead_Time", type number},
+		        {"logistic_on_time", type number}
+		    }),
+		
+		    // 3. Second step: Safely convert the successfully parsed datetimes down to pure dates
+		    FinalSchema = Table.TransformColumnTypes(InitialSchema, {
+		        {"PO Submit Date", type date},
+		        {"PO Required Date", type date},
+		        {"PO Approval Date", type date},
+		        {"Receive PO Estimation", type date},
+		        {"Receive PO Date", type date},
+		        {"Handover Date", type date},
+		        {"Status Update Date", type date},
+		        {"Requisition Date", type date},
+		        {"Requisition Submited Date", type date},
+		        {"Requisition Approved Date", type date},
+		        {"Requisition Required Date", type date},
+		        {"Created TL Date", type date},
+		        {"Shipped Date", type date},
+		        {"ETA Date", type date},
+		        {"Received TL Date", type date},
+		        {"Updated Requisition Approved Date", type date},
+		        {"Updated Requisition Required Date", type date},
+		        {"TIME DATE", type date},
+		        {"FARTHEST REQUIRED DATE", type date},
+		        {"USED RECEIVE DATE", type date}
+		    })
+		in
+		    FinalSchema
+	lineageTag: 6368a8a8-59eb-4aea-b513-31d2e751ad2e
+	queryGroup: motherduck
+
+	annotation PBI_ResultType = Table
+
+expression logistic_destination =
+		let
+		    // 1. Pull seafreight destinations and trim whitespace
+		    SeaData = Table.SelectColumns(gs_logistic_seafreight, {"cleaned_destinasi"}),
+		    SeaTrimmed = Table.TransformColumns(SeaData, {{"cleaned_destinasi", Text.Trim, type text}}),
+		
+		    // 2. Pull airfreight destinations, trim whitespace, and rename to match seafreight schema
+		    AirData = Table.SelectColumns(gs_logistic_airfreight, {"Destinasi"}),
+		    AirTrimmed = Table.TransformColumns(AirData, {{"Destinasi", Text.Trim, type text}}),
+		    AirRenamed = Table.RenameColumns(AirTrimmed, {{"Destinasi", "cleaned_destinasi"}}),
+		
+		    // 3. Combine both into a single column
+		    Combined = Table.Combine({SeaTrimmed, AirRenamed}),
+		
+		    // 4. Deduplicate on the unified column
+		    #"Removed Duplicates" = Table.Distinct(Combined, {"cleaned_destinasi"}),
+		
+		    // 5. Filter nulls/blanks and sort alphabetically
+		    #"Filtered Rows" = Table.SelectRows(#"Removed Duplicates", each ([cleaned_destinasi] <> null and [cleaned_destinasi] <> "")),
+		    #"Sorted Rows" = Table.Sort(#"Filtered Rows", {{"cleaned_destinasi", Order.Ascending}})
+		in
+		    #"Sorted Rows"
+	lineageTag: 5ccd3eab-4a91-46bd-a837-a2c418fb9728
+	queryGroup: gsheet
+
+	annotation PBI_ResultType = Table
+

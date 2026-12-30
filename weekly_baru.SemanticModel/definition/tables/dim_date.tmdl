@@ -1,0 +1,164 @@
+table dim_date
+	lineageTag: bef75bc2-ae7c-4e3b-bb55-494daad5818c
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4c99ac88-18e6-48c0-985c-c064c1bdb2ab
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: f5704520-409b-411c-b533-da5be9ca2019
+			defaultHierarchy: LocalDateTable_4accc586-abe3-446e-9772-0b3a336aedc1.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: aca4f37b-6677-40e7-ae27-a953586b87a2
+		summarizeBy: sum
+		sourceColumn: year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 5115376b-006f-4a29-aa1b-0c060d395fd2
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 9c76523a-28a7-4cb7-94f3-71afefa092e8
+		summarizeBy: none
+		sourceColumn: month_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: string
+		lineageTag: fe7c91bc-ce4c-47ab-9f93-bd470fb1ac7f
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkWeek_Name
+		dataType: string
+		lineageTag: 4554f9a2-cdd1-46ef-949b-d68bb2551bbe
+		summarizeBy: none
+		sourceColumn: WorkWeek_Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkWeek_Sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a0480bb-6136-47f4-96a7-484d3c7a54c0
+		summarizeBy: sum
+		sourceColumn: WorkWeek_Sort
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkWeek_Range
+		dataType: string
+		lineageTag: 2ec38029-86bf-46ab-9e63-91f2850a464d
+		summarizeBy: none
+		sourceColumn: WorkWeek_Range
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source = ```
+				let
+				    // Base Date Generation
+				    StartDate = #date(2025, 1, 1), 
+				    EndDate = #date(2027, 12, 31),
+				    DayCount = Duration.Days(Duration.From(EndDate - StartDate)) + 1,
+				    Source = List.Dates(StartDate, DayCount, #duration(1, 0, 0, 0)),
+				    
+				    TableFromList = Table.FromList(Source, Splitter.SplitByNothing(), {"date"}, null, ExtraValues.Error),
+				    ChangedType = Table.TransformColumnTypes(TableFromList,{{"date", type date}}),
+				    
+				    // Standard Date Attributes
+				    AddYear = Table.AddColumn(ChangedType, "year", each Date.Year([date]), Int64.Type),
+				    AddMonthNum = Table.AddColumn(AddYear, "month_number", each Date.Month([date]), Int64.Type),
+				    AddMonthName = Table.AddColumn(AddMonthNum, "month_name", each Date.MonthName([date]), type text),
+				    AddDayOfWeek = Table.AddColumn(AddMonthName, "day_of_week", each Date.DayOfWeekName([date]), type text),
+				
+				    // --- Custom Work Week Logic (With Date Range) ---
+				    #"Added Custom Work Week" = Table.AddColumn(AddDayOfWeek, "WorkWeekData", each 
+				        let
+				            CurrentDate = [date],
+				            CurrentYear = Date.Year(CurrentDate),
+				            
+				            // 1. Find the Anchor Friday (Start of Week 1)
+				            Jan1ThisYear = #date(CurrentYear, 1, 1),
+				            AnchorThisYear = Date.AddDays(Jan1ThisYear, -Date.DayOfWeek(Jan1ThisYear, Day.Friday)),
+				            
+				            Jan1NextYear = #date(CurrentYear + 1, 1, 1),
+				            AnchorNextYear = Date.AddDays(Jan1NextYear, -Date.DayOfWeek(Jan1NextYear, Day.Friday)),
+				            
+				            // 2. Determine "Work Year"
+				            IsNextYearWeek = CurrentDate >= AnchorNextYear,
+				            TargetYear = if IsNextYearWeek then CurrentYear + 1 else CurrentYear,
+				            TargetAnchor = if IsNextYearWeek then AnchorNextYear else AnchorThisYear,
+				            
+				            // 3. Calculate Week Number
+				            WeekNumber = Number.IntegerDivide(Duration.Days(CurrentDate - TargetAnchor), 7) + 1,
+				            
+				            // 4. NEW LOGIC: Calculate exact Start and End dates for this specific week
+				            WeekStartDate = Date.AddDays(TargetAnchor, (WeekNumber - 1) * 7),
+				            WeekEndDate = Date.AddDays(WeekStartDate, 6),
+				            
+				            // Format dates to "d MMM" (e.g., "2 Jan") and make them lowercase to match your request
+				            RangeText = Date.ToText(WeekStartDate, "d MMM") & " - " & Date.ToText(WeekEndDate, "d MMM"),
+				            
+				            // 5. Format Outputs
+				            WeekName = Text.From(TargetYear) & "-W" & Text.PadStart(Text.From(WeekNumber), 2, "0"), // e.g., "2026-W02"
+				            WeekSort = (TargetYear * 100) + WeekNumber // e.g., 202602
+				        in
+				            [Name = WeekName, Sort = WeekSort, Range = RangeText], type record),
+				
+				    // Expand the Record into THREE individual columns now
+				    #"Expanded WorkWeekData" = Table.ExpandRecordColumn(#"Added Custom Work Week", "WorkWeekData", {"Name", "Sort", "Range"}, {"WorkWeek_Name", "WorkWeek_Sort", "WorkWeek_Range"}),
+				    
+				    // Set final data types for the Lakehouse
+				    #"Changed Type Work Week" = Table.TransformColumnTypes(#"Expanded WorkWeekData",{
+				        {"WorkWeek_Name", type text}, 
+				        {"WorkWeek_Sort", Int64.Type}, 
+				        {"WorkWeek_Range", type text} // The new column
+				    })
+				in
+				    #"Changed Type Work Week"
+				```
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

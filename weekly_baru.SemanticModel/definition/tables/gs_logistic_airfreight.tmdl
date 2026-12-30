@@ -1,0 +1,244 @@
+table gs_logistic_airfreight
+	lineageTag: 9603d71e-02d2-485f-aab2-cc0e73c55dd1
+
+	column No
+		dataType: int64
+		formatString: 0
+		lineageTag: e79cda35-3c72-430d-bc41-d7178f51cefe
+		summarizeBy: sum
+		sourceColumn: No
+
+		annotation SummarizationSetBy = Automatic
+
+	column RESI
+		dataType: string
+		lineageTag: b80a08c5-e483-49db-816b-0fd0e39c33f9
+		summarizeBy: none
+		sourceColumn: RESI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lokasi Pengiriman'
+		dataType: string
+		lineageTag: 3a9ab871-948d-4b70-b44f-7d6e8a5e4175
+		summarizeBy: none
+		sourceColumn: Lokasi Pengiriman
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tgl Pengiriman'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ef3bf08c-d29f-4677-9ad7-5b67e9315ec8
+		summarizeBy: none
+		sourceColumn: Tgl Pengiriman
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Tgl Masuk'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2255fd1a-0ed9-48fb-8899-d9b1c4af7518
+		summarizeBy: none
+		sourceColumn: Tgl Masuk
+
+		variation Variation
+			isDefault
+			relationship: 213fc1f5-11e8-4c36-a8a3-a330f3e72fd3
+			defaultHierarchy: LocalDateTable_fb58a328-e6e5-4006-a970-acacb331069c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Tgl Keluar'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3837a849-5e51-4660-8b5c-30f7d0fb2f5b
+		summarizeBy: none
+		sourceColumn: Tgl Keluar
+
+		variation Variation
+			isDefault
+			relationship: dcbb4cf1-f3fb-4fe3-981e-30b67f52304a
+			defaultHierarchy: LocalDateTable_29186ead-3a9c-4f90-bc8c-c58d1943bab4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Permintaan Tiba'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5df30e55-636d-470b-b5d7-614cffc9056b
+		summarizeBy: none
+		sourceColumn: Permintaan Tiba
+
+		variation Variation
+			isDefault
+			relationship: ce4094f1-48f4-4770-abf3-58164f9d05dc
+			defaultHierarchy: LocalDateTable_e26a3504-c008-4d7e-9fe6-1a4580c2aad9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Vendor
+		dataType: string
+		lineageTag: f46f1b6e-2d8f-414e-adc2-f2970adacdf1
+		summarizeBy: none
+		sourceColumn: Vendor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Harga satuan'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fdf9e48-f4e3-4629-a792-b112a63d719f
+		summarizeBy: sum
+		sourceColumn: Harga satuan
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Jumlah Yg dikirim'
+		dataType: int64
+		formatString: 0
+		lineageTag: 792d8eba-5468-4a53-be96-45f6e0816be3
+		summarizeBy: sum
+		sourceColumn: Jumlah Yg dikirim
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Packing kayu'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b441705-6f2f-447d-b0dc-a83bed5fa0b2
+		summarizeBy: sum
+		sourceColumn: Packing kayu
+
+		annotation SummarizationSetBy = Automatic
+
+	column Insurance
+		dataType: int64
+		formatString: 0
+		lineageTag: de2a7648-e6e1-4b29-929f-ba4579764c1c
+		summarizeBy: sum
+		sourceColumn: Insurance
+
+		annotation SummarizationSetBy = Automatic
+
+	column Harga
+		dataType: int64
+		formatString: 0
+		lineageTag: 86d4c386-7ad0-4a39-bba6-2fae1b01a617
+		summarizeBy: sum
+		sourceColumn: Harga
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vat
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d1464b8-71a8-448c-ad11-72cd79db55a8
+		summarizeBy: sum
+		sourceColumn: Vat
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Harga'
+		dataType: int64
+		formatString: 0
+		lineageTag: b0d49b0a-9603-472b-8cd5-a8edcda000cc
+		summarizeBy: sum
+		sourceColumn: Total Harga
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'No Surat Jalan'
+		dataType: string
+		lineageTag: 8a9a17e2-29a2-46b5-96c7-d5961bd8048a
+		summarizeBy: none
+		sourceColumn: No Surat Jalan
+
+		annotation SummarizationSetBy = Automatic
+
+	column RFM
+		dataType: string
+		lineageTag: 6042b459-4547-4564-b0c6-610c420697e8
+		summarizeBy: none
+		sourceColumn: RFM
+
+		annotation SummarizationSetBy = Automatic
+
+	column PT
+		dataType: string
+		lineageTag: 652e24b9-e916-42b5-a9d7-a0c32f545ee8
+		summarizeBy: none
+		sourceColumn: PT
+
+		annotation SummarizationSetBy = Automatic
+
+	column Keterangan
+		dataType: string
+		lineageTag: 6ad1d5c1-0a41-4a79-91d0-a9287e769ee7
+		summarizeBy: none
+		sourceColumn: Keterangan
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Biaya Karantina'
+		dataType: int64
+		formatString: 0
+		lineageTag: f23b6ddc-300a-4711-a618-ea844aa49e3c
+		summarizeBy: sum
+		sourceColumn: Biaya Karantina
+
+		annotation SummarizationSetBy = Automatic
+
+	column Keberangkatan
+		dataType: string
+		lineageTag: 35c1dcd7-5ba1-478f-978d-f8ee49a43dff
+		summarizeBy: none
+		sourceColumn: Keberangkatan
+
+		annotation SummarizationSetBy = Automatic
+
+	column Destinasi
+		dataType: string
+		lineageTag: ea9f9f1c-98ea-46fe-ae83-c41f73c25f4b
+		summarizeBy: none
+		sourceColumn: Destinasi
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gs_logistic_airfreight = m
+		mode: import
+		queryGroup: gsheet
+		source = ```
+				let
+				    // 1. Define your GViz URL (Make sure to swap your ID and Sheet Name)
+				    SourceUrl = "https://docs.google.com/spreadsheets/d/1x0VStaJ4EVrZt3A2HlWhlBH8ffjq3giV5SLImz_8S8A/gviz/tq?tqx=out:csv&sheet=Airfreight",
+				    
+				    // 2. Fetch and buffer web content in memory once
+				    WebData = Binary.Buffer(Web.Contents(SourceUrl)),
+				    
+				    // 3. Parse it as a CSV document
+				    ParsedCsv = Csv.Document(WebData, [Delimiter=",", Columns=null, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    
+				    // 4. Promote the first row to headers
+				    PromotedHeaders = Table.PromoteHeaders(ParsedCsv, [PromoteAllScalarTypes=true]),
+				    #"Changed column type" = Table.TransformColumnTypes(PromotedHeaders, {{"Tgl Pengiriman", type date}, {"No", Int64.Type}, {"RESI", type text}, {"Lokasi Pengiriman", type text}, {"Tgl Masuk", type date}, {"Tgl Keluar", type date}, {"Permintaan Tiba", type date}, {"Vendor", type text}, {"Harga satuan", Int64.Type}, {"Jumlah Yg dikirim", Int64.Type}, {"Packing kayu", Int64.Type}, {"Insurance", Int64.Type}, {"Harga", Int64.Type}, {"Vat", Int64.Type}, {"Total Harga", Int64.Type}, {"No Surat Jalan", type text}, {"RFM", type text}, {"PT", type text}, {"Keterangan", type text}, {"Biaya Karantina", Int64.Type}}, "en-US"),
+				
+				    // 5. Extract Origin (Keberangkatan) before " - " in Proper Case
+				    #"Added Keberangkatan" = Table.AddColumn(#"Changed column type", "Keberangkatan", each Text.Proper(Text.Trim(Text.BeforeDelimiter([Lokasi Pengiriman], "-"))), type text),
+				
+				    // 6. Extract Destination (Destinasi) after " - " in Proper Case
+				    parsed_route = Table.AddColumn(#"Added Keberangkatan", "Destinasi", each Text.Proper(Text.Trim(Text.AfterDelimiter([Lokasi Pengiriman], "-"))), type text)
+				in
+				    parsed_route
+				```
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,101 @@
+table cf_news
+	lineageTag: 938692fd-70d2-4a58-b7f2-0b997e98a835
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: b8133cfe-e5d2-4d28-ab4b-b27130c8ee2e
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: e494e8d1-93a0-47c8-9182-b3f48e4bc60a
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column source
+		dataType: string
+		lineageTag: 1c3a545b-7464-44a1-b53c-08126ba0015a
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column url
+		dataType: string
+		lineageTag: 96ceee2a-79ba-41d8-bd6c-3d4d7145c088
+		summarizeBy: none
+		sourceColumn: url
+
+		annotation SummarizationSetBy = Automatic
+
+	column published_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 26975b9a-dee4-4eff-8a81-eea9b3e817f9
+		summarizeBy: none
+		sourceColumn: published_at
+
+		variation Variation
+			isDefault
+			relationship: d4260087-c961-4e40-81b7-06735cdee93a
+			defaultHierarchy: LocalDateTable_3c7ddc58-d7fb-43db-be60-4afca43d0e04.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column query_tag
+		dataType: string
+		lineageTag: 0312d9af-acd6-46fc-ae26-9a7f7e3048b8
+		summarizeBy: none
+		sourceColumn: query_tag
+
+		annotation SummarizationSetBy = Automatic
+
+	column fetched_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 01e99e43-859a-400d-837e-e1d7517d6568
+		summarizeBy: none
+		sourceColumn: fetched_at
+
+		variation Variation
+			isDefault
+			relationship: ace1817c-c09c-4afd-b628-0e533d738bdd
+			defaultHierarchy: LocalDateTable_0aaa3d48-28ac-4221-aa98-cba2d3ee9e43.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cf_news = m
+		mode: import
+		queryGroup: cloudflare_solar
+		source =
+				let
+				    Source = Json.Document(
+				        Web.Contents(
+				            "https://monitoring.faajaramry.workers.dev/api/tables/news_articles",
+				            [
+				                Headers = [
+				                    Authorization = "Bearer api_key_421ju4921nu4189",
+				                    #"Content-Type" = "application/json"
+				                ]
+				            ]
+				        )
+				    ),
+				
+				    // Convert list → table
+				    ToTable = Table.FromList(Source, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				    #"Expanded Column1" = Table.ExpandRecordColumn(ToTable, "Column1", {"id", "title", "source", "url", "published_at", "query_tag", "fetched_at"}, {"id", "title", "source", "url", "published_at", "query_tag", "fetched_at"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Column1",{{"id", Int64.Type}, {"title", type text}, {"source", type text}, {"url", type text}, {"published_at", type datetime}, {"query_tag", type text}, {"fetched_at", type datetime}}),
+				    #"Sorted Rows" = Table.Sort(#"Changed Type",{{"published_at", Order.Descending}})
+				in
+				    #"Sorted Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

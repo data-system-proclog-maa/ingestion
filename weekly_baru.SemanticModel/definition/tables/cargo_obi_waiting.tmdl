@@ -1,0 +1,90 @@
+table cargo_obi_waiting
+	lineageTag: 7e2fc8a4-89bf-43ae-8094-74cdaccc43ef
+
+	column No
+		dataType: string
+		lineageTag: c0129355-52fe-42bf-ad17-b54370d8c7ce
+		summarizeBy: none
+		sourceColumn: No
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Detail Barang'
+		dataType: string
+		lineageTag: 3dd8bd67-0a9b-41fe-a5f9-f5b71819931f
+		summarizeBy: none
+		sourceColumn: Detail Barang
+
+		annotation SummarizationSetBy = Automatic
+
+	column Keberangkatan
+		dataType: string
+		lineageTag: fd2a31be-dbe4-4d82-ac01-7ea1c2e957cd
+		summarizeBy: none
+		sourceColumn: Keberangkatan
+
+		annotation SummarizationSetBy = Automatic
+
+	column Destinasi_Cleaned
+		dataType: string
+		lineageTag: 7fcb14e9-78f7-412f-bd08-e4506ad034c6
+		summarizeBy: none
+		sourceColumn: Destinasi_Cleaned
+
+		annotation SummarizationSetBy = Automatic
+
+	column Destinasi
+		dataType: string
+		lineageTag: e3df96ba-c4ff-4afb-ad7f-bbe7260fe97e
+		summarizeBy: none
+		sourceColumn: Destinasi
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'M3/KG/UNIT.CONTAINER'
+		dataType: double
+		lineageTag: d1e4ed15-25cd-43ea-82da-8dd4ac7f5963
+		summarizeBy: sum
+		sourceColumn: M3/KG/UNIT.CONTAINER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UoM
+		dataType: string
+		lineageTag: 563e4ca1-8340-4a41-abea-8a329c9c6a01
+		summarizeBy: none
+		sourceColumn: UoM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tanggal Update'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4b3bcb3e-9b54-473d-9fdc-7d6c54335cf2
+		summarizeBy: none
+		sourceColumn: Tanggal Update
+
+		variation Variation
+			isDefault
+			relationship: 50570c36-cc12-42a0-b17e-ac580633e6c1
+			defaultHierarchy: LocalDateTable_28b68127-8be0-4610-9b7e-cc0a2f518b76.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition cargo_obi_waiting = m
+		mode: import
+		source =
+				let
+				  Source = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1x0VStaJ4EVrZt3A2HlWhlBH8ffjq3giV5SLImz_8S8A"),
+				  #"Navigation 1" = Source{[name = "Cargo Obi Waiting", ItemKind = "Table"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"No", type text}, {"Detail Barang", type text}, {"Keberangkatan", type text}, {"Destinasi_Cleaned", type text}, {"Destinasi", type text}, {"M3/KG/UNIT.CONTAINER", type number}, {"UoM", type text}, {"Tanggal Update", type date}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

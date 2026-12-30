@@ -1,0 +1,596 @@
+relationship f99d5134-af6b-4bc4-858e-f90a66ba77f7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_tl_processed.date_created
+	toColumn: LocalDateTable_6fd8e5a3-e666-4591-a963-82b520080431.Date
+
+relationship 8b5ec6eb-d563-4a11-8629-d68ca72e08a2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_tl_processed.eta
+	toColumn: LocalDateTable_c6ce3016-8c7e-4d14-a2a0-e3d03fe6ceb5.Date
+
+relationship 70e76ce7-05b8-4cba-a9b2-956130f5be2b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_tl_processed.received_date
+	toColumn: LocalDateTable_d64d8ad0-bec8-4939-a51b-e2cc556a78d8.Date
+
+relationship 7c218940-c01c-4d0c-995a-da31c0276e62
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_po_processed.po_required_date
+	toColumn: LocalDateTable_84c3cd3a-b11a-4495-aee2-8a6d29ee9fd7.Date
+
+relationship 1e23b81c-7f24-4510-b240-cb371d5438de
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_po_processed.receive_po_estimation
+	toColumn: LocalDateTable_b8661a19-daa5-4bad-b770-145b24390de9.Date
+
+relationship 40196bd2-762b-4a1c-b9a2-48e0827f9793
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_po_processed.handover_date
+	toColumn: LocalDateTable_29f42059-33cc-43a6-a0f7-6327b17d33b3.Date
+
+relationship 8b810352-888b-497f-97f2-c7639e4a4baf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_po_processed.status_update_date
+	toColumn: LocalDateTable_84c2868f-62d2-4c55-b4ac-00a1414c5774.Date
+
+relationship c4b44ee6-fd68-4219-99af-47ae708d43e1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_po_processed.requisition_date
+	toColumn: LocalDateTable_f97e2dbc-13c0-4f74-ae93-a1e95a4478fa.Date
+
+relationship 6c84d70f-3977-4161-8093-e8b65e7c74ef
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_po_processed.requisition_submited_date
+	toColumn: LocalDateTable_6664b597-e50f-49ed-83a4-23e15eda5c72.Date
+
+relationship bcb97824-8641-4439-b87d-e96c9f3de2b9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_po_processed.requisition_approved_date
+	toColumn: LocalDateTable_174fc2eb-1ced-4ef2-80de-a517d2f8064f.Date
+
+relationship 7df15e01-2544-4c4a-800b-3bce56d54816
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_po_processed.requisition_required_date
+	toColumn: LocalDateTable_acc4be2e-4ca7-455c-a1f5-a2ff553e2d14.Date
+
+relationship 3802b7ea-f2f1-4087-902e-5070db97a733
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_po_processed.created_tl_date
+	toColumn: LocalDateTable_15fb59b5-acd3-4432-8abc-16ef9687eb9f.Date
+
+relationship 57954087-f415-4699-8624-c04d8ceaaf01
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_po_processed.shipped_date
+	toColumn: LocalDateTable_0797b8bb-248f-4c78-91b3-91c718206200.Date
+
+relationship b75be78f-c320-4ca5-b410-c9f77b47d9d1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_po_processed.eta_date
+	toColumn: LocalDateTable_51a386ab-99d8-4f49-9568-f0a51c84ac0e.Date
+
+relationship d5c6adef-6482-4c57-a54b-6e6777ebf989
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_po_processed.received_tl_date
+	toColumn: LocalDateTable_06b5e888-1800-4645-b2a1-f618f53fc7b5.Date
+
+relationship 17b09a29-405f-7a45-8b1b-7a1cfc998d1d
+	fromColumn: public_tl_processed.shipped_date
+	toColumn: dim_date.date
+
+relationship f5704520-409b-411c-b533-da5be9ca2019
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.date
+	toColumn: LocalDateTable_4accc586-abe3-446e-9772-0b3a336aedc1.Date
+
+relationship 45bd99ff-1fed-4aca-a170-b24bfa5e193b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_po_processed.po_approval_date
+	toColumn: LocalDateTable_588c688d-2b41-4884-a3f6-8bae1b5a84f9.Date
+
+relationship b80357ac-2b61-45a0-8473-46d6ab55f45b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_po_processed.used_rfm_approved_date
+	toColumn: LocalDateTable_8e10ff9c-538d-42fe-9e86-2102ff0c148a.Date
+
+relationship cf6905fe-af18-4c9d-95d5-fac65569363e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_rfm_processed.po_date
+	toColumn: LocalDateTable_51b8a6c3-3966-48be-86ca-30e3e82739f8.Date
+
+relationship 854d73d0-4fc9-40e4-a7b8-10a1520b7012
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_rfm_processed.po_required_date
+	toColumn: LocalDateTable_65941348-68ba-4a3a-93e7-bdf52ae43b1a.Date
+
+relationship e0db5cdf-d366-4883-a04c-bbc878052ff4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_rfm_processed.po_approval_date
+	toColumn: LocalDateTable_d35f625d-d163-4a13-8547-6b274b89c941.Date
+
+relationship 153e25ef-328b-4943-aeec-763a43200663
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_rfm_processed.receive_consume_date
+	toColumn: LocalDateTable_28bf72be-5e84-48db-81d0-de3465b32aa3.Date
+
+relationship 7423c2a7-7f05-4762-8297-5c38b4aca56b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_rfm_processed.requisition_date
+	toColumn: LocalDateTable_3de8aeb6-7dbb-49a8-b829-0b29d347da3e.Date
+
+relationship 348291ce-6f08-49bc-a40e-d31c542d6419
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_rfm_processed.requisition_submited_date
+	toColumn: LocalDateTable_30359a24-57e5-431e-a387-6d8158a07838.Date
+
+relationship 9c3218eb-aa3e-468b-a10c-09fc0a2e38fa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_rfm_processed.requisition_required_date
+	toColumn: LocalDateTable_3454880b-852e-4e19-ab47-df6551297d29.Date
+
+relationship ec05dafe-decf-4218-a081-96df7db1f6c9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_rfm_processed.status_update_date
+	toColumn: LocalDateTable_3b769bd3-d518-4543-aa53-37027654e171.Date
+
+relationship 57941af3-6770-4f1e-b413-2e199f12eca2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_rfm_processed.used_rfm_approved_date
+	toColumn: LocalDateTable_2c31dc3e-f79b-4263-8f63-bfea2ccda676.Date
+
+relationship 6543bca7-ee3a-6fce-afe1-551523711bf2
+	fromColumn: public_rfm_processed.requisition_approved_date
+	toColumn: dim_date.date
+
+relationship 01add554-c776-20fd-3eb9-471b58392e35
+	fromColumn: public_gold_logistics_summary.date
+	toColumn: dim_date.date
+
+relationship d4260087-c961-4e40-81b7-06735cdee93a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_news.published_at
+	toColumn: LocalDateTable_3c7ddc58-d7fb-43db-be60-4afca43d0e04.Date
+
+relationship ace1817c-c09c-4afd-b628-0e533d738bdd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_news.fetched_at
+	toColumn: LocalDateTable_0aaa3d48-28ac-4221-aa98-cba2d3ee9e43.Date
+
+relationship f454b9bc-6001-4561-a430-e1702e90f254
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_wti.scraped_at
+	toColumn: LocalDateTable_7aa8f6e0-088a-405e-8410-9b37c31961ef.Date
+
+relationship ca6f6ae0-9b4e-436e-8126-c2834c0b60c4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_brnt.scraped_at
+	toColumn: LocalDateTable_42ffe04b-ccba-47af-b1a1-59f1873171b3.Date
+
+relationship 51b52cd0-5185-4ad8-b749-29b7d863fd5f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_cpo.scraped_at
+	toColumn: LocalDateTable_4489094a-3ffc-4678-8dd0-4d16a18e8399.Date
+
+relationship e0ff9634-a840-2f15-71ce-3511300d768e
+	fromColumn: cf_wti.date
+	toColumn: dim_date.date
+
+relationship 3414ee1f-32c9-b756-6a87-e705866c9e41
+	fromColumn: cf_cpo.date
+	toColumn: dim_date.date
+
+relationship 6ad6495a-541f-5124-b2ff-38b18bac05f2
+	fromColumn: cf_er.date
+	toColumn: dim_date.date
+
+relationship 4a1f44af-6afd-03ab-a1c5-c3259aa48c58
+	fromColumn: cf_brnt.date
+	toColumn: dim_date.date
+
+relationship 346097a3-c341-43df-822c-5d569faf6cd1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_rfm_processed.update_rfm_regex
+	toColumn: LocalDateTable_4a09f3c8-f139-4624-a583-483ab6ced34e.Date
+
+relationship 0efb1b7a-c81c-4099-9719-cc062645abdd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_rfm_processed.manual_update_date
+	toColumn: LocalDateTable_e096b952-1482-4878-8fbd-66654ecad5e3.Date
+
+relationship 514cb067-9f2c-457b-a4a2-d5fc1eef5387
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_po_processed.po_update_regex
+	toColumn: LocalDateTable_5d3a3cfa-dc6f-44e6-87bf-6acc86638e12.Date
+
+relationship 7af75d98-d632-40a2-8726-00183b0e3df1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_po_processed.manual_update_date
+	toColumn: LocalDateTable_19d2b2ee-4f35-4540-8014-7ab1d2ef7dbd.Date
+
+relationship df56426e-951a-4682-9301-9447ba7765a4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_po_processed.update_rfm_regex
+	toColumn: LocalDateTable_ecbc6d32-4db0-4d11-92ef-03843c9975cb.Date
+
+relationship 4cbfd134-247f-45ea-aba6-7aa8bd702d38
+	joinOnDateBehavior: datePartOnly
+	fromColumn: import_logistic.ETD
+	toColumn: LocalDateTable_0530dfa0-e18e-45eb-aad3-f9f1507bbb28.Date
+
+relationship 45133e5c-2093-4a53-b8e6-2abe912e6a68
+	joinOnDateBehavior: datePartOnly
+	fromColumn: import_logistic.ETA
+	toColumn: LocalDateTable_ededd613-1ce4-48da-b153-4938fd37c60f.Date
+
+relationship 48f3d441-b16c-4bbb-b01b-7221f0e5ddfa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: import_logistic.ATA
+	toColumn: LocalDateTable_de2fc107-6a0c-415d-914f-fed9716df963.Date
+
+relationship 53acfd14-6b65-4ac8-a34f-897261968eb8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: import_logistic.'RFM Created Date'
+	toColumn: LocalDateTable_36a46d5a-dd49-434c-885f-a45f9eb20862.Date
+
+relationship 5f88dfec-ad98-48fa-bea7-3d888956f9db
+	joinOnDateBehavior: datePartOnly
+	fromColumn: import_logistic.'PIB Date'
+	toColumn: LocalDateTable_08dcccc9-c5cb-4adb-b227-4f0f10dba0b3.Date
+
+relationship 17502c7f-de61-4a54-8e92-b6130c581dae
+	joinOnDateBehavior: datePartOnly
+	fromColumn: import_logistic.'PIB Final Date'
+	toColumn: LocalDateTable_e89dc764-c1f9-42f7-9592-2b2fa8f38709.Date
+
+relationship e3ba87f3-78a4-4e3c-9c54-8779bf6f8d86
+	joinOnDateBehavior: datePartOnly
+	fromColumn: import_logistic.'SPPB / Yellow / SPJM'
+	toColumn: LocalDateTable_33869b2b-6b89-45ff-9f0f-3e80fe9208ce.Date
+
+relationship 6f144e54-ecc0-47c8-a5f1-2ec26f9e50dc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_cms_fact_contract.effective_date
+	toColumn: LocalDateTable_ea5e0571-1e9e-48f2-b57f-e78a6152c55b.Date
+
+relationship 6d3fc5a0-056a-4628-af9f-ccf6da0a7f7c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_cms_fact_contract.expiry_date
+	toColumn: LocalDateTable_2bdb4009-079f-459b-b530-3734e6c3e95f.Date
+
+relationship 34616801-debb-488c-a864-a9fd490572f1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_cms_fact_contract.sounding_from_user_date
+	toColumn: LocalDateTable_9b77f928-a555-4ca7-85e4-fc81734a9edd.Date
+
+relationship 5d849824-03bd-4ebb-a62d-28fbf1c85115
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_cms_fact_contract.start_working_date
+	toColumn: LocalDateTable_8f19f9a5-9bc2-47d6-b0e8-0fefd12a0b6c.Date
+
+relationship d1eb112f-c522-4f99-a8b0-588ef2004c22
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_cms_fact_contract.activated_at
+	toColumn: LocalDateTable_ffbbd2b6-146b-46f8-bf59-df1e87034445.Date
+
+relationship fb3f2fc6-f296-4f44-8140-0e41469b124e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_cms_fact_contract_step.start_date
+	toColumn: LocalDateTable_7bc26818-d68d-4fdc-b937-14c9f834f65b.Date
+
+relationship 9f4062bf-75cd-4ca1-a56a-b384344d3cc6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_cms_fact_contract_step.end_date
+	toColumn: LocalDateTable_5c28c3ac-3d20-46b1-ae9d-1a548d74c242.Date
+
+relationship 2b27148f-43a7-4800-91f7-8a1ee46fc619
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_cms_etl_runs.started_at
+	toColumn: LocalDateTable_3dd5bd25-fa14-4fb9-8da8-574d749f2271.Date
+
+relationship 59706fcd-a311-40ce-ad07-58600ebd7c5c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_cms_etl_runs.finished_at
+	toColumn: LocalDateTable_fd195c8f-4404-4557-a36f-74424c9bf6da.Date
+
+relationship 145cfedf-875b-4612-b87f-5873cba81672
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_cms_etl_runs.created_at
+	toColumn: LocalDateTable_fd449111-c401-451b-bbea-bc40defc53dc.Date
+
+relationship AutoDetected_5e697222-1703-4b42-a09e-31eb4e328ea3
+	crossFilteringBehavior: bothDirections
+	fromColumn: cf_cms_fact_contract_step.contract_sk
+	toColumn: cf_cms_fact_contract.contract_sk
+
+relationship AutoDetected_e85118e5-99e0-43ea-b797-f6a4fe896f66
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: cf_cms_dim_contract.contract_sk
+	toColumn: cf_cms_fact_contract.contract_sk
+
+relationship AutoDetected_c142aa27-9c9a-44ad-83f3-a494049642e7
+	crossFilteringBehavior: bothDirections
+	fromColumn: cf_cms_fact_contract.pt_sk
+	toColumn: cf_cms_dim_pt.pt_sk
+
+relationship AutoDetected_e2e4a1c3-e516-4877-9407-1aff19dc629e
+	crossFilteringBehavior: bothDirections
+	fromColumn: cf_cms_fact_contract.category_sk
+	toColumn: cf_cms_dim_categories.category_sk
+
+relationship AutoDetected_4f77050e-bd87-4cbe-a864-964f1332bca8
+	crossFilteringBehavior: bothDirections
+	fromColumn: cf_cms_fact_contract.division_sk
+	toColumn: cf_cms_dim_division.division_sk
+
+relationship AutoDetected_68c695ba-4b59-45ee-b1db-69f54b50aeb6
+	crossFilteringBehavior: bothDirections
+	fromColumn: cf_cms_fact_contract.status_sk
+	toColumn: cf_cms_dim_status.status_sk
+
+relationship AutoDetected_d897ac15-19e3-47c8-940a-96b3cf2f9fd8
+	crossFilteringBehavior: bothDirections
+	fromColumn: cf_cms_fact_contract.department_sk
+	toColumn: cf_cms_dim_department.department_sk
+
+relationship AutoDetected_4b5b6b7c-e3c4-4a02-be23-35d09b4a64aa
+	crossFilteringBehavior: bothDirections
+	fromColumn: cf_cms_fact_contract.selection_type_sk
+	toColumn: cf_cms_dim_selection_type.selection_type_sk
+
+relationship AutoDetected_05f13574-3997-4400-88c4-f6e4da6cde35
+	crossFilteringBehavior: bothDirections
+	fromColumn: cf_cms_fact_contract_step.vendor_sk
+	toColumn: cf_cms_dim_vendor.vendor_sk
+
+relationship 5ca0176d-f94b-4b35-8827-1e8810a8a299
+	joinOnDateBehavior: datePartOnly
+	fromColumn: gs_contract_fix.'Entry Date'
+	toColumn: LocalDateTable_eae8f3bf-5503-4296-b927-8dad8574fc04.Date
+
+relationship 366113cc-5570-4799-b8e0-80748f141225
+	joinOnDateBehavior: datePartOnly
+	fromColumn: gs_contract_fix.'Expiry Date'
+	toColumn: LocalDateTable_696ce089-b4dd-4732-90c2-d7920bfc97c1.Date
+
+relationship 945d59a7-8a32-4351-9997-e49ac812eb4a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_cms_fact_contract.cr_received_date
+	toColumn: LocalDateTable_a00f159d-5a07-466a-bdcd-137520c52e0f.Date
+
+relationship 7ccadedc-96e4-4c47-827a-6b45e0fd415e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: gs_contract_breakdown.update_price_date
+	toColumn: LocalDateTable_23310aa3-fc65-41d4-93dc-1426cb181c30.Date
+
+relationship bd30669a-4cc9-482f-9a41-f43908f8b77a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: gs_contract_breakdown.expiry_date
+	toColumn: LocalDateTable_eb33f5e8-f5bc-4422-9264-5226dac03c7e.Date
+
+relationship b9bd6c58-4b95-4343-ad19-ebb5c4351e83
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_cms_dim_responsible_party.created_at
+	toColumn: LocalDateTable_416a9c96-4d57-4972-bcfe-994b5a54f764.Date
+
+relationship b2cbefac-3f2d-4b67-a2fd-b36ca461e5a2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_cms_dim_step_responsible_party.created_at
+	toColumn: LocalDateTable_dcfb3af4-2c7e-4ec1-968c-e6f1144d3ef7.Date
+
+relationship AutoDetected_ba107e56-c79a-41ee-aaaf-46406898247a
+	crossFilteringBehavior: bothDirections
+	fromColumn: cf_cms_dim_step_responsible_party.responsible_party_sk
+	toColumn: cf_cms_dim_responsible_party.responsible_party_sk
+
+relationship 0ab7efa9-7852-bd6a-ff7d-cf1445869fcb
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: cf_cms_dim_step_responsible_party.step_name
+	toColumn: cf_cms_fact_contract_step.step_name
+
+relationship 9bcaeadc-835e-400b-b4c3-acef158decd3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_cms_dim_holiday.holiday_date
+	toColumn: LocalDateTable_bb389d2e-57d8-4e2a-9a7f-34a6783cb327.Date
+
+relationship 3d41c94e-5489-483d-a760-3aaf419e03e8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_cms_fact_contract_update.update_date
+	toColumn: LocalDateTable_75cf2964-f97a-4b81-bf9b-e60cea7d76a0.Date
+
+relationship 2e310571-3fd2-4c7c-aa5e-1bf0c27faef2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cf_cms_fact_contract_update.created_at
+	toColumn: LocalDateTable_17b53c9c-bdb7-4ec1-b93c-047a410577d2.Date
+
+relationship b5d45d5c-cc96-3958-9890-bda5df99854c
+	fromColumn: cf_cms_fact_contract.created_by
+	toColumn: cf_cms_dim_user.user_id
+
+relationship 24b35483-dbf1-2104-7aad-a72940c7a7c5
+	fromColumn: cf_cms_fact_contract_update.contract_sk
+	toColumn: cf_cms_dim_contract.contract_sk
+
+relationship 0c7f9b05-2f8a-41b1-96b3-44a5e32cab93
+	joinOnDateBehavior: datePartOnly
+	fromColumn: gs_logistic_seafreight.ETD
+	toColumn: LocalDateTable_db44514a-02c5-46b0-8b22-09ccfe56f4a4.Date
+
+relationship a3110890-d12f-4e8c-a442-6c39f3b5c732
+	joinOnDateBehavior: datePartOnly
+	fromColumn: gs_logistic_seafreight.ETA
+	toColumn: LocalDateTable_1904f184-04c0-4f35-b300-40b75e70ddf7.Date
+
+relationship 5aa108a7-578d-4c44-a266-47cc89fc0f39
+	joinOnDateBehavior: datePartOnly
+	fromColumn: gs_logistic_seafreight.ATA
+	toColumn: LocalDateTable_c7711939-935d-49e6-b01e-395fcab68eb2.Date
+
+relationship 213fc1f5-11e8-4c36-a8a3-a330f3e72fd3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: gs_logistic_airfreight.'Tgl Masuk'
+	toColumn: LocalDateTable_fb58a328-e6e5-4006-a970-acacb331069c.Date
+
+relationship dcbb4cf1-f3fb-4fe3-981e-30b67f52304a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: gs_logistic_airfreight.'Tgl Keluar'
+	toColumn: LocalDateTable_29186ead-3a9c-4f90-bc8c-c58d1943bab4.Date
+
+relationship ce4094f1-48f4-4770-abf3-58164f9d05dc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: gs_logistic_airfreight.'Permintaan Tiba'
+	toColumn: LocalDateTable_e26a3504-c008-4d7e-9fe6-1a4580c2aad9.Date
+
+relationship 03d5ce13-d5ec-be2b-42a7-1ab1f93d0054
+	fromColumn: gs_logistic_seafreight.ETB
+	toColumn: dim_date.date
+
+relationship 4b1ddb35-d9f5-d921-6c9d-dae17b16bf12
+	fromColumn: gs_logistic_airfreight.'Tgl Pengiriman'
+	toColumn: dim_date.date
+
+relationship 1c49b203-18e4-46ae-b081-77860b3048fc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: airfreight_baru.ETA
+	toColumn: LocalDateTable_46f82711-8246-43ad-a59f-06651e74f112.Date
+
+relationship 14d95e87-a3c3-4522-bd6b-e83aafb72736
+	joinOnDateBehavior: datePartOnly
+	fromColumn: airfreight_baru.ATA
+	toColumn: LocalDateTable_f5473d69-0d59-4bd6-870c-8e0aa9e2897b.Date
+
+relationship ac811047-1177-db8e-db79-dc7b19a1f7f6
+	fromColumn: airfreight_baru.ETD
+	toColumn: dim_date.date
+
+relationship 83192ba8-a470-48ab-8037-6b9dc6914456
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'daily rfm_check'.po_date
+	toColumn: LocalDateTable_166c7234-83d6-4d03-b443-c9a12e044e70.Date
+
+relationship e2ffe7ec-e626-47ed-a1c1-dc55f23d3c37
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'daily rfm_check'.po_required_date
+	toColumn: LocalDateTable_3d0bdffa-f01a-4e3d-9a07-243743a2f9ce.Date
+
+relationship 6fd6f6a9-feff-4e15-b682-de8117bb9ba5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'daily rfm_check'.po_approval_date
+	toColumn: LocalDateTable_03dc60b8-0b62-47f8-865f-c908a2cf8247.Date
+
+relationship 7b6d96f6-5f72-41fd-95ac-14872e372de9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'daily rfm_check'.receive_consume_date
+	toColumn: LocalDateTable_1eac1d2f-2eb3-44ae-97d4-f30d414844a3.Date
+
+relationship f4463da2-7d40-4a52-bd63-2b19a5a68114
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'daily rfm_check'.requisition_date
+	toColumn: LocalDateTable_210fe8da-ee0a-4aa9-b691-f63ab104d447.Date
+
+relationship 2a312830-bd60-4aa1-a1d3-c31acd72ef01
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'daily rfm_check'.requisition_submited_date
+	toColumn: LocalDateTable_e2b3049b-9dc7-46f5-abe7-1941a1e1dd92.Date
+
+relationship fbc87112-1a25-49fe-83b7-9489ad142af0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'daily rfm_check'.requisition_approved_date
+	toColumn: LocalDateTable_9c433f42-0894-4267-984d-2be5c510fd50.Date
+
+relationship 5a229095-e463-46f9-b47b-a16d37896965
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'daily rfm_check'.requisition_required_date
+	toColumn: LocalDateTable_7293e17e-3545-4e43-b550-f37fc300db70.Date
+
+relationship 13a306a6-4b6b-4e34-b283-14e8edbe172a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'daily rfm_check'.status_update_date
+	toColumn: LocalDateTable_375e03b2-e8a9-40dc-8acf-e2f973ca31f2.Date
+
+relationship 94e7d432-c1d9-4e8d-be0d-fd33f48de8bb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'daily rfm_check'.update_rfm_regex
+	toColumn: LocalDateTable_f8e9b60a-94ce-4c53-a20b-14704a7159e6.Date
+
+relationship 2d483bd1-4cfd-4868-8125-3b107f396e44
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'daily rfm_check'.manual_update_date
+	toColumn: LocalDateTable_15329128-e26e-4fa1-befd-854089151f31.Date
+
+relationship fd6c1e54-0667-4713-9066-6ecac74207a1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'daily rfm_check'.used_rfm_approved_date
+	toColumn: LocalDateTable_7d7c089d-6a2c-4d12-ab49-4bd6bc8b65bf.Date
+
+relationship d979008a-2d49-4877-a2a5-8bc2201f3405
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'daily rfm_check'.payment_date
+	toColumn: LocalDateTable_e4ff1db5-f5d3-4060-b5f3-1952da790495.Date
+
+relationship 1bfe3f5f-0c17-4849-8e77-61fc40c813b4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_ingestion_log.date_updated
+	toColumn: LocalDateTable_714fb240-841f-4b9f-92d1-2c040a08a1ac.Date
+
+relationship 994a4b92-e75f-277d-407f-fe56542505de
+	isActive: false
+	fromColumn: public_po_processed.receive_po_date
+	toColumn: dim_date.date
+
+relationship bb555ac8-9c0c-46ba-ae8a-517bb848766f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_po_processed.used_receive_date
+	toColumn: LocalDateTable_013592e1-678f-4190-8b4a-b9f9c9e46286.Date
+
+relationship 32f8f1cb-fafa-4d3a-bd4e-90054b1c5414
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_po_processed.farthest_required_date
+	toColumn: LocalDateTable_ce8b73b8-1c6f-49fd-b68b-db67a3fe88e2.Date
+
+relationship 8b6e0363-860c-4426-8592-6280a9dc7bbb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_po_processed.po_approval_date_date
+	toColumn: LocalDateTable_fe236191-7212-47e9-b64d-82b570fc3f64.Date
+
+relationship 732b5c8b-195d-ac15-2b94-45b01669ba3e
+	fromColumn: public_po_processed.po_submit_date
+	toColumn: dim_date.date
+
+relationship 325571f1-dd57-48da-8083-fc77aa9bd632
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_rfm_processed.farthest_required_date
+	toColumn: LocalDateTable_8c1eba97-3306-4200-a6a0-327e775c4456.Date
+
+relationship f5e3ec0b-b60a-417b-9e2d-2eb4d0cdc521
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'daily rfm_check'.farthest_required_date
+	toColumn: LocalDateTable_fa64d05d-06b5-4534-9d52-cf7afc60b1ba.Date
+
+relationship 50570c36-cc12-42a0-b17e-ac580633e6c1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cargo_obi_waiting.'Tanggal Update'
+	toColumn: LocalDateTable_28b68127-8be0-4610-9b7e-cc0a2f518b76.Date
+
+relationship 6fe48ba2-0fb4-f3dc-83ea-c3a5ef813690
+	fromColumn: public_po_processed.procurement_name
+	toColumn: PIC_Mapping.'PIC Name'
+
+relationship 35c022e1-31c6-488d-a72a-e76063809091
+	joinOnDateBehavior: datePartOnly
+	fromColumn: in_process.requisition_approved_date
+	toColumn: LocalDateTable_ab309ed3-d80a-419f-9189-81d606deec8e.Date
+
+relationship fe8c9cc5-395d-7421-de7c-574bb51f7d07
+	fromColumn: in_process.procurement_name
+	toColumn: PIC_Mapping.'PIC Name'
+
+relationship 1b13919b-c854-3483-72b0-b1d8a1eb8085
+	fromColumn: gs_logistic_seafreight_merged.ETB
+	toColumn: dim_date.date
+
+relationship 75f6f548-3334-4077-b127-443925829d78
+	joinOnDateBehavior: datePartOnly
+	fromColumn: public_rfm_processed.payment_date
+	toColumn: LocalDateTable_20485c4c-9410-4d8b-9342-cbd71c38085d.Date
+

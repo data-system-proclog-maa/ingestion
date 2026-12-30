@@ -1,0 +1,579 @@
+table public_rfm_processed
+	lineageTag: b8805fb6-9127-491d-b0e5-d7168c49b18a
+
+	column requisition_type
+		dataType: string
+		lineageTag: f8f3a539-0eaf-4612-99ec-a9e6da46110a
+		summarizeBy: none
+		sourceColumn: requisition_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_id
+		dataType: double
+		formatString: 0
+		lineageTag: c775bfe0-fbc7-4e3f-801c-d5ed53042f5c
+		summarizeBy: sum
+		sourceColumn: item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_name
+		dataType: string
+		lineageTag: 32aa16eb-673f-4aa8-90ad-1ade2c5ebe72
+		summarizeBy: none
+		sourceColumn: item_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_category
+		dataType: string
+		lineageTag: 881daff6-544e-46a2-8067-97b229141e14
+		summarizeBy: none
+		sourceColumn: item_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column project
+		dataType: string
+		lineageTag: 0f9d542c-1ec2-47ea-8bee-493ea37e5672
+		summarizeBy: none
+		sourceColumn: project
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit
+		dataType: string
+		lineageTag: 1c5793ae-b166-4c50-ad2b-59f22ce5a128
+		summarizeBy: none
+		sourceColumn: unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency
+		dataType: string
+		lineageTag: 386ef053-806f-4f2f-be7c-4a7417d03252
+		summarizeBy: none
+		sourceColumn: currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column exchange_rate
+		dataType: double
+		lineageTag: 4e46dced-105c-4495-b3f1-837f2ef08f4e
+		summarizeBy: sum
+		sourceColumn: exchange_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column requisition_price
+		dataType: double
+		lineageTag: 8f728dd1-4fcb-4c06-9015-8b4625ece388
+		summarizeBy: sum
+		sourceColumn: requisition_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column qty_requisition
+		dataType: double
+		lineageTag: ea56c545-4271-4253-ba70-2be579498fc7
+		summarizeBy: sum
+		sourceColumn: qty_requisition
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column jumlah_ppn
+		dataType: double
+		lineageTag: 41db376b-c206-4bf4-bf08-8cc96a5ea22a
+		summarizeBy: sum
+		sourceColumn: jumlah_ppn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column requisition_sub_total
+		dataType: double
+		lineageTag: 3c52d64d-f33d-436e-a88f-1cea7bdf0f61
+		summarizeBy: sum
+		sourceColumn: requisition_sub_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column qty_receive_consume
+		dataType: double
+		lineageTag: 39945782-c141-4bb6-abf0-65a098826302
+		summarizeBy: sum
+		sourceColumn: qty_receive_consume
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column po_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c1223987-2aea-4def-8990-8f4283213023
+		summarizeBy: none
+		sourceColumn: po_date
+
+		variation Variation
+			isDefault
+			relationship: cf6905fe-af18-4c9d-95d5-fac65569363e
+			defaultHierarchy: LocalDateTable_51b8a6c3-3966-48be-86ca-30e3e82739f8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column po_required_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d240a989-9605-44dd-896c-cb0bbabd1f75
+		summarizeBy: none
+		sourceColumn: po_required_date
+
+		variation Variation
+			isDefault
+			relationship: 854d73d0-4fc9-40e4-a7b8-10a1520b7012
+			defaultHierarchy: LocalDateTable_65941348-68ba-4a3a-93e7-bdf52ae43b1a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column po_approval_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 92b380d1-8544-4305-9718-0ce04277d902
+		summarizeBy: none
+		sourceColumn: po_approval_date
+
+		variation Variation
+			isDefault
+			relationship: e0db5cdf-d366-4883-a04c-bbc878052ff4
+			defaultHierarchy: LocalDateTable_d35f625d-d163-4a13-8547-6b274b89c941.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column receive_consume_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a48920cf-eef1-4c7f-967f-accc3cb7518d
+		summarizeBy: none
+		sourceColumn: receive_consume_date
+
+		variation Variation
+			isDefault
+			relationship: 153e25ef-328b-4943-aeec-763a43200663
+			defaultHierarchy: LocalDateTable_28bf72be-5e84-48db-81d0-de3465b32aa3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8c4c80c9-afa4-4bf4-b76e-1105a4696546
+		summarizeBy: none
+		sourceColumn: payment_date
+
+		variation Variation
+			isDefault
+			relationship: 75f6f548-3334-4077-b127-443925829d78
+			defaultHierarchy: LocalDateTable_20485c4c-9410-4d8b-9342-cbd71c38085d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column requisition_number
+		dataType: string
+		lineageTag: 1fede1a6-64c2-4765-b178-a5f28c651b59
+		summarizeBy: none
+		sourceColumn: requisition_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column requestor
+		dataType: string
+		lineageTag: ac2dd64f-11fb-4e26-8bb8-e16f81cb96e4
+		summarizeBy: none
+		sourceColumn: requestor
+
+		annotation SummarizationSetBy = Automatic
+
+	column requisition_status
+		dataType: string
+		lineageTag: e3c4efbd-32a6-43f8-bef5-e187ba32158f
+		summarizeBy: none
+		sourceColumn: requisition_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column requisition_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3ab50d17-06a5-4f5b-9b1f-9f7ab991211a
+		summarizeBy: none
+		sourceColumn: requisition_date
+
+		variation Variation
+			isDefault
+			relationship: 7423c2a7-7f05-4762-8297-5c38b4aca56b
+			defaultHierarchy: LocalDateTable_3de8aeb6-7dbb-49a8-b829-0b29d347da3e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column requisition_submited_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8207801e-78d7-4b92-8e14-da61fd322056
+		summarizeBy: none
+		sourceColumn: requisition_submited_date
+
+		variation Variation
+			isDefault
+			relationship: 348291ce-6f08-49bc-a40e-d31c542d6419
+			defaultHierarchy: LocalDateTable_30359a24-57e5-431e-a387-6d8158a07838.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column requisition_approved_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f2aa93d1-9876-4cfb-b5d1-b615d7f659a2
+		summarizeBy: none
+		sourceColumn: requisition_approved_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column requisition_required_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a7ce65aa-9048-4147-9be6-a3a35dab0127
+		summarizeBy: none
+		sourceColumn: requisition_required_date
+
+		variation Variation
+			isDefault
+			relationship: 9c3218eb-aa3e-468b-a10c-09fc0a2e38fa
+			defaultHierarchy: LocalDateTable_3454880b-852e-4e19-ab47-df6551297d29.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column po_number
+		dataType: string
+		lineageTag: 7af2fc6c-46d9-4a72-a472-6ee79ca92ad8
+		summarizeBy: none
+		sourceColumn: po_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier
+		dataType: string
+		lineageTag: 3111e07b-4cf8-4a65-b7a2-3e23bc286e63
+		summarizeBy: none
+		sourceColumn: supplier
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_location
+		dataType: string
+		lineageTag: d46bce78-cc04-4f0a-a583-994a92cc171f
+		summarizeBy: none
+		sourceColumn: supplier_location
+
+		annotation SummarizationSetBy = Automatic
+
+	column term_of_payment
+		dataType: string
+		lineageTag: f356f3de-7fde-4883-bba3-fe72740eb9da
+		summarizeBy: none
+		sourceColumn: term_of_payment
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty_ordered
+		dataType: double
+		lineageTag: 377a308c-8180-40e8-afd8-e0f03863c034
+		summarizeBy: sum
+		sourceColumn: qty_ordered
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column po_unit_price
+		dataType: double
+		lineageTag: d8a089db-71e8-4828-857d-553bcc63b306
+		summarizeBy: sum
+		sourceColumn: po_unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column po_subtotal
+		dataType: double
+		lineageTag: 763280b2-7d45-46df-8956-d1f57378c874
+		summarizeBy: sum
+		sourceColumn: po_subtotal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column asset___non_asset
+		dataType: string
+		lineageTag: ad91913f-496f-4652-852f-05b8a7217f43
+		summarizeBy: none
+		sourceColumn: asset___non_asset
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_saving
+		dataType: double
+		lineageTag: 05608d8a-7ab7-488d-985a-992c0a101be2
+		summarizeBy: sum
+		sourceColumn: cost_saving
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column routine
+		dataType: string
+		lineageTag: 3f33abcc-3562-4417-85a4-20680ecba55b
+		summarizeBy: none
+		sourceColumn: routine
+
+		annotation SummarizationSetBy = Automatic
+
+	column urgent
+		dataType: string
+		lineageTag: 2c83f7f7-20ed-4efa-9671-a1715aa2a17b
+		summarizeBy: none
+		sourceColumn: urgent
+
+		annotation SummarizationSetBy = Automatic
+
+	column urgent_note
+		dataType: string
+		lineageTag: eb874614-c2eb-4bc2-9f9c-f436b6c11f2e
+		summarizeBy: none
+		sourceColumn: urgent_note
+
+		annotation SummarizationSetBy = Automatic
+
+	column procurement_name
+		dataType: string
+		lineageTag: 05f57efc-7498-4de9-8675-637aa1db596e
+		summarizeBy: none
+		sourceColumn: procurement_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column background_needs
+		dataType: string
+		lineageTag: bb17e0bd-9346-4e83-8edc-e43934b072c3
+		summarizeBy: none
+		sourceColumn: background_needs
+
+		annotation SummarizationSetBy = Automatic
+
+	column final_destination_location
+		dataType: string
+		lineageTag: a0df32d9-5488-475a-a003-b08dd79510d6
+		summarizeBy: none
+		sourceColumn: final_destination_location
+
+		annotation SummarizationSetBy = Automatic
+
+	column conversation
+		dataType: double
+		formatString: 0
+		lineageTag: 14fa30b5-0076-49a8-b036-4edb0c02abcc
+		summarizeBy: sum
+		sourceColumn: conversation
+
+		annotation SummarizationSetBy = Automatic
+
+	column progress_status
+		dataType: string
+		lineageTag: 111f6d4b-1c48-4698-adbb-b9ee52673d34
+		summarizeBy: none
+		sourceColumn: progress_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_update_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9a595dc8-047e-4998-9847-76efe514c312
+		summarizeBy: none
+		sourceColumn: status_update_date
+
+		variation Variation
+			isDefault
+			relationship: ec05dafe-decf-4218-a081-96df7db1f6c9
+			defaultHierarchy: LocalDateTable_3b769bd3-d518-4543-aa53-37027654e171.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column uuid
+		dataType: string
+		lineageTag: 26aa2ad1-0a86-4553-9de9-6a6c5e50601a
+		summarizeBy: none
+		sourceColumn: uuid
+
+		annotation SummarizationSetBy = Automatic
+
+	column used_rfm_approved_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 10d84dd8-7a0e-4f67-b133-8bc8e5dda6bb
+		summarizeBy: none
+		sourceColumn: used_rfm_approved_date
+
+		variation Variation
+			isDefault
+			relationship: 57941af3-6770-4f1e-b413-2e199f12eca2
+			defaultHierarchy: LocalDateTable_2c31dc3e-f79b-4263-8f63-bfea2ccda676.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column divisi
+		dataType: string
+		lineageTag: fb09fcfb-ad7d-47d6-8db0-57e14dd62d87
+		summarizeBy: none
+		sourceColumn: divisi
+
+		annotation SummarizationSetBy = Automatic
+
+	column procurement_loc
+		dataType: string
+		lineageTag: d69d2e29-1fc3-43c9-8580-2b0952749989
+		summarizeBy: none
+		sourceColumn: procurement_loc
+
+		annotation SummarizationSetBy = Automatic
+
+	column pt
+		dataType: string
+		lineageTag: 67b7c1d8-34a1-4e67-94fb-50984ce7232f
+		summarizeBy: none
+		sourceColumn: pt
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_req_approved
+		dataType: int64
+		formatString: 0
+		lineageTag: 67d93b7a-28d3-4fae-afb4-2e1bd2384141
+		summarizeBy: sum
+		sourceColumn: aging_req_approved
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_used_req_approved
+		dataType: int64
+		formatString: 0
+		lineageTag: 06a4d093-3956-46d2-938e-c42e4010cca2
+		summarizeBy: sum
+		sourceColumn: aging_used_req_approved
+
+		annotation SummarizationSetBy = Automatic
+
+	column background_update
+		dataType: string
+		lineageTag: 833cf13c-7c7c-4f4d-b79a-83644ef2da09
+		summarizeBy: none
+		sourceColumn: background_update
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_group
+		dataType: string
+		lineageTag: 6891fbf0-ffd0-4a58-8a32-5e738c53b25d
+		summarizeBy: none
+		sourceColumn: location_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column update_rfm_regex
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1a5fc53a-55ff-49f3-8174-cc34cce4d536
+		summarizeBy: none
+		sourceColumn: update_rfm_regex
+
+		variation Variation
+			isDefault
+			relationship: 346097a3-c341-43df-822c-5d569faf6cd1
+			defaultHierarchy: LocalDateTable_4a09f3c8-f139-4624-a583-483ab6ced34e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column manual_update_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cc4ddc22-cc73-41f6-9e26-ebef2b941f48
+		summarizeBy: none
+		sourceColumn: manual_update_date
+
+		variation Variation
+			isDefault
+			relationship: 0efb1b7a-c81c-4099-9719-cc062645abdd
+			defaultHierarchy: LocalDateTable_e096b952-1482-4878-8fbd-66654ecad5e3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column categorymerged
+		dataType: string
+		lineageTag: c0998acf-1b0b-449f-ad28-0ae04e0fabff
+		summarizeBy: none
+		sourceColumn: categorymerged
+
+		annotation SummarizationSetBy = Automatic
+
+	column farthest_required_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 93f95a83-a4ff-4949-9697-6f746816f195
+		summarizeBy: none
+		sourceColumn: farthest_required_date
+
+		variation Variation
+			isDefault
+			relationship: 325571f1-dd57-48da-8083-fc77aa9bd632
+			defaultHierarchy: LocalDateTable_8c1eba97-3306-4200-a6a0-327e775c4456.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column remaining_day_ontime
+		dataType: int64
+		formatString: 0
+		lineageTag: 10f87f9b-dbc7-4202-bbea-c37cfbb88a0c
+		summarizeBy: sum
+		sourceColumn: remaining_day_ontime
+
+		annotation SummarizationSetBy = Automatic
+
+	partition public_rfm_processed = m
+		mode: import
+		queryGroup: neon
+		source =
+				let
+				    Source = PostgreSQL.Database("pg.eu-central-1-aws.motherduck.com", "lake"),
+				    public_weekly_po_processed = Source{[Schema="daily",Item="rfm_processed"]}[Data],
+				  #"Removed Columns" = Table.RemoveColumns(public_weekly_po_processed, {"ogc_fid"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Removed Columns", {{"cost_saving", type number}})
+				in
+				    #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

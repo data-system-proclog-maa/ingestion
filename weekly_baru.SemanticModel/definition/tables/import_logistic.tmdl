@@ -1,0 +1,226 @@
+table import_logistic
+	lineageTag: 2d8ae1e5-96bd-4224-a255-c518426f4a31
+
+	column No
+		dataType: int64
+		formatString: 0
+		lineageTag: 45bc3036-b7b4-43a4-8ad3-b56d108f8f33
+		summarizeBy: sum
+		sourceColumn: No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origin
+		dataType: string
+		lineageTag: 75122cee-d991-4601-8b9a-e7da4f8e58fe
+		summarizeBy: none
+		sourceColumn: Origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column Destination
+		dataType: string
+		lineageTag: 1c31123b-b974-4152-80a0-6feae5e7637b
+		summarizeBy: none
+		sourceColumn: Destination
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vessel
+		dataType: string
+		lineageTag: e1941866-dad6-49d0-8a3a-16b8455f7145
+		summarizeBy: none
+		sourceColumn: Vessel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Voy
+		dataType: string
+		lineageTag: 6e0289f3-6fe3-41ab-9d75-81101c686729
+		summarizeBy: none
+		sourceColumn: Voy
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETD
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 67619096-fb61-4784-a1dd-db4451bd07f6
+		summarizeBy: none
+		sourceColumn: ETD
+
+		variation Variation
+			isDefault
+			relationship: 4cbfd134-247f-45ea-aba6-7aa8bd702d38
+			defaultHierarchy: LocalDateTable_0530dfa0-e18e-45eb-aad3-f9f1507bbb28.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ETA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 01db32b3-bdc0-4ee0-9ae4-8ab6664478c9
+		summarizeBy: none
+		sourceColumn: ETA
+
+		variation Variation
+			isDefault
+			relationship: 45133e5c-2093-4a53-b8e6-2abe912e6a68
+			defaultHierarchy: LocalDateTable_ededd613-1ce4-48da-b153-4938fd37c60f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ATA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4214a7f0-c5d6-4e9d-9c7b-00ada8e15ad8
+		summarizeBy: none
+		sourceColumn: ATA
+
+		variation Variation
+			isDefault
+			relationship: 48f3d441-b16c-4bbb-b01b-7221f0e5ddfa
+			defaultHierarchy: LocalDateTable_de2fc107-6a0c-415d-914f-fed9716df963.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'RFM Created Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0a1dd3f2-e444-40e0-93ea-2f0ca4dffdfc
+		summarizeBy: none
+		sourceColumn: RFM Created Date
+
+		variation Variation
+			isDefault
+			relationship: 53acfd14-6b65-4ac8-a34f-897261968eb8
+			defaultHierarchy: LocalDateTable_36a46d5a-dd49-434c-885f-a45f9eb20862.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PIC
+		dataType: string
+		lineageTag: 2a51b5b9-53ec-4588-b9d0-ee65a76e025d
+		summarizeBy: none
+		sourceColumn: PIC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PIB Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0f65e938-595c-4338-a3e8-79596a269070
+		summarizeBy: none
+		sourceColumn: PIB Date
+
+		variation Variation
+			isDefault
+			relationship: 5f88dfec-ad98-48fa-bea7-3d888956f9db
+			defaultHierarchy: LocalDateTable_08dcccc9-c5cb-4adb-b227-4f0f10dba0b3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'PIB Final Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1c637430-2d42-4a33-8819-c3e28555f69b
+		summarizeBy: none
+		sourceColumn: PIB Final Date
+
+		variation Variation
+			isDefault
+			relationship: 17502c7f-de61-4a54-8e92-b6130c581dae
+			defaultHierarchy: LocalDateTable_e89dc764-c1f9-42f7-9592-2b2fa8f38709.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'SPPB / Yellow / SPJM'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 739ff020-1db6-4c3d-b1cc-e56962cd0163
+		summarizeBy: none
+		sourceColumn: SPPB / Yellow / SPJM
+
+		variation Variation
+			isDefault
+			relationship: e3ba87f3-78a4-4e3c-9c54-8779bf6f8d86
+			defaultHierarchy: LocalDateTable_33869b2b-6b89-45ff-9f0f-3e80fe9208ce.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Checking Cargo SPJM'
+		dataType: string
+		lineageTag: a98653d1-ffc6-424b-96ac-5274692b0601
+		summarizeBy: none
+		sourceColumn: Checking Cargo SPJM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 93b36761-0bca-4185-a42f-cf2d942aa989
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Remarks
+		dataType: string
+		lineageTag: 0b829489-3985-4c2a-9aa8-f5f51fb3a205
+		summarizeBy: none
+		sourceColumn: Remarks
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'No RFM'
+		dataType: string
+		lineageTag: 9e893a1f-9dea-4744-bfb9-b8b66476d487
+		summarizeBy: none
+		sourceColumn: No RFM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LT SPPB'
+		dataType: string
+		lineageTag: 81881746-8b31-4b50-a46e-f7c12a2cbe35
+		summarizeBy: none
+		sourceColumn: LT SPPB
+
+		annotation SummarizationSetBy = Automatic
+
+	partition import_logistic = m
+		mode: import
+		source = ```
+				let
+				    // Static URL defined clearly within Web.Contents
+				    Source = Csv.Document(
+				        Web.Contents("https://docs.google.com/spreadsheets/d/1_ECvHnfmV4wx5Hh9XUnr9EFC2L6aNjK6-eJgOvIfCO8/export?format=csv&gid=0"),
+				        [
+				            Delimiter = ",",
+				            Encoding = 65001, 
+				            QuoteStyle = QuoteStyle.None
+				        ]
+				    ),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", List.Transform(Table.ColumnNames(#"Promoted Headers"), each {_, type text})),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Changed Type", {{"No", Int64.Type}, {"ETD", type date}, {"ETA", type date}, {"ATA", type date}, {"RFM Created Date", type date}, {"PIB Date", type date}, {"PIB Final Date", type date}, {"SPPB / Yellow / SPJM", type date}})
+				in
+				    #"Changed column type"
+				```
+
+	annotation PBI_ResultType = Table
+

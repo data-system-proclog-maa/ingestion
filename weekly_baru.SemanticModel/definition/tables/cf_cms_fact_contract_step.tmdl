@@ -1,0 +1,163 @@
+table cf_cms_fact_contract_step
+	lineageTag: dab40d42-4200-48a7-ab8a-b1dc0362a2f0
+
+	column fact_contract_step_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d7c22b86-25e3-46e6-9396-980595704e25
+		summarizeBy: sum
+		sourceColumn: fact_contract_step_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 76306bc2-8d83-47db-abf6-9958be4b2653
+		summarizeBy: none
+		sourceColumn: contract_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 806d2a6c-05dc-43ea-aef2-b171c8231364
+		summarizeBy: none
+		sourceColumn: vendor_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column step_name
+		dataType: string
+		lineageTag: 3da67a19-c4d1-4891-89a4-825d488e259a
+		summarizeBy: none
+		sourceColumn: step_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 51c29581-dbdf-4d06-ba62-9ffbf2157d28
+		summarizeBy: none
+		sourceColumn: start_date
+
+		variation Variation
+			isDefault
+			relationship: fb3f2fc6-f296-4f44-8140-0e41469b124e
+			defaultHierarchy: LocalDateTable_7bc26818-d68d-4fdc-b937-14c9f834f65b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bef625f8-f003-4714-814e-715fc0baae65
+		summarizeBy: none
+		sourceColumn: end_date
+
+		variation Variation
+			isDefault
+			relationship: 9f4062bf-75cd-4ca1-a56a-b384344d3cc6
+			defaultHierarchy: LocalDateTable_5c28c3ac-3d20-46b1-ae9d-1a548d74c242.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column step_duration_days
+		dataType: int64
+		formatString: 0
+		lineageTag: e0256626-0a19-460d-8bce-0a5390ff2d91
+		summarizeBy: sum
+		sourceColumn: step_duration_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column tech_eval_score
+		dataType: int64
+		formatString: 0
+		lineageTag: de521c61-ffa0-4f67-8c09-255a304dfd11
+		summarizeBy: sum
+		sourceColumn: tech_eval_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column kyc_result
+		dataType: int64
+		formatString: 0
+		lineageTag: ac4014cb-6f45-4fac-a69a-c0a7d5628a8c
+		summarizeBy: sum
+		sourceColumn: kyc_result
+
+		annotation SummarizationSetBy = Automatic
+
+	column kyc_note
+		dataType: string
+		lineageTag: 59d3b70a-60fc-4f4b-9d9d-d14186872e08
+		summarizeBy: none
+		sourceColumn: kyc_note
+
+		annotation SummarizationSetBy = Automatic
+
+	column tech_eval_note
+		dataType: string
+		lineageTag: 9c44e4c2-821b-439c-aa15-3f773adb8a86
+		summarizeBy: none
+		sourceColumn: tech_eval_note
+
+		annotation SummarizationSetBy = Automatic
+
+	column price_note
+		dataType: int64
+		formatString: 0
+		lineageTag: 98d17bf8-8a1c-4a36-87f2-c08b8e60f932
+		summarizeBy: sum
+		sourceColumn: price_note
+
+		annotation SummarizationSetBy = Automatic
+
+	column revised_price_note
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ccafa65-438a-4a00-b4d7-fddcebca7e8f
+		summarizeBy: sum
+		sourceColumn: revised_price_note
+
+		annotation SummarizationSetBy = Automatic
+
+	column ppn
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f0598da-110d-471e-9cf6-ff9c1b5c2f90
+		summarizeBy: sum
+		sourceColumn: ppn
+
+		annotation SummarizationSetBy = Automatic
+
+	column phase
+		dataType: string
+		lineageTag: 1fca0053-6470-43ed-a27d-e6b2203d4f02
+		summarizeBy: none
+		sourceColumn: phase
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cf_cms_fact_contract_step = m
+		mode: import
+		queryGroup: cloudflare_cms
+		source =
+				let
+				  Source = cf_cms,
+				  Navigation = Source[fact_contract_step],
+				  #"Converted to table" = Table.FromList(Navigation, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				  #"Expanded Column1" = Table.ExpandRecordColumn(#"Converted to table", "Column1", {"fact_contract_step_id", "contract_sk", "vendor_sk", "step_name", "start_date", "end_date", "step_duration_days", "tech_eval_score", "kyc_result", "kyc_note", "tech_eval_note", "price_note", "revised_price_note", "ppn", "phase"}, {"fact_contract_step_id", "contract_sk", "vendor_sk", "step_name", "start_date", "end_date", "step_duration_days", "tech_eval_score", "kyc_result", "kyc_note", "tech_eval_note", "price_note", "revised_price_note", "ppn", "phase"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Expanded Column1", {{"fact_contract_step_id", Int64.Type}, {"contract_sk", Int64.Type}, {"vendor_sk", Int64.Type}, {"step_name", type text}, {"start_date", type date}, {"end_date", type date}, {"step_duration_days", Int64.Type}, {"tech_eval_score", Int64.Type}, {"kyc_result", Int64.Type}, {"kyc_note", type text}, {"tech_eval_note", type text}, {"price_note", Int64.Type}, {"revised_price_note", Int64.Type}, {"ppn", Int64.Type}, {"phase", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

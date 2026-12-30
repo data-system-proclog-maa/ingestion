@@ -1,0 +1,51 @@
+table cf_cms_dim_vendor
+	lineageTag: 6556014d-70ed-4d5d-abbb-e3d0677d62af
+
+	column vendor_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ea3dd35-421c-428b-a996-44e20f5212de
+		summarizeBy: none
+		sourceColumn: vendor_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_id
+		dataType: string
+		lineageTag: 668a42e2-2025-444e-8f88-0deebbee5d3f
+		summarizeBy: none
+		sourceColumn: vendor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_name
+		dataType: string
+		lineageTag: 7bad9f40-5d64-4a40-8af6-1d0bf0e80544
+		summarizeBy: none
+		sourceColumn: vendor_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_type
+		dataType: string
+		lineageTag: c56e3fcc-aa50-43a3-9a2d-5c8c96b5f518
+		summarizeBy: none
+		sourceColumn: vendor_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cf_cms_dim_vendor = m
+		mode: import
+		queryGroup: cloudflare_cms
+		source =
+				let
+				  Source = cf_cms,
+				  Navigation = Source[dim_vendor],
+				  #"Converted to table" = Table.FromList(Navigation, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				  #"Expanded Column1" = Table.ExpandRecordColumn(#"Converted to table", "Column1", {"vendor_sk", "vendor_id", "vendor_name", "vendor_type"}, {"vendor_sk", "vendor_id", "vendor_name", "vendor_type"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Expanded Column1", {{"vendor_sk", Int64.Type}, {"vendor_id", type text}, {"vendor_name", type text}, {"vendor_type", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

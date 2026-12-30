@@ -1,0 +1,105 @@
+table cf_cms_fact_contract_update
+	lineageTag: 1526fc91-9dae-4aa7-81f6-8072fced95cd
+
+	column fact_contract_update_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 952e01ae-8cdf-4d03-9ea9-4ee1ee8f632a
+		summarizeBy: sum
+		sourceColumn: fact_contract_update_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column update_id
+		dataType: string
+		lineageTag: b7ff2d29-4f1a-450b-92e8-5e7afc3850d5
+		summarizeBy: none
+		sourceColumn: update_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: f739e985-9d16-46a2-903c-b0e60031754f
+		summarizeBy: none
+		sourceColumn: contract_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column update_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0e686fae-c5d2-4119-8188-51c6eb623881
+		summarizeBy: none
+		sourceColumn: update_date
+
+		variation Variation
+			isDefault
+			relationship: 3d41c94e-5489-483d-a760-3aaf419e03e8
+			defaultHierarchy: LocalDateTable_75cf2964-f97a-4b81-bf9b-e60cea7d76a0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column content
+		dataType: string
+		lineageTag: 3fc1df8e-31cb-4368-ad5f-fc935e68e215
+		summarizeBy: none
+		sourceColumn: content
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b2ab8257-c34f-4675-b09f-dc4e867038e3
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: 2e310571-3fd2-4c7c-aa5e-1bf0c27faef2
+			defaultHierarchy: LocalDateTable_17b53c9c-bdb7-4ec1-b93c-047a410577d2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e71d11d-122a-4b22-88aa-792cceac6b59
+		summarizeBy: sum
+		sourceColumn: user_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cf_cms_fact_contract_update = m
+		mode: import
+		queryGroup: cloudflare_cms
+		source = ```
+				let
+				    Source = cf_cms,
+				    Navigation = Source[fact_contract_update]?,
+				    SafeList = if Navigation = null then {} else Navigation,
+				    #"Converted to table" = Table.FromList(SafeList, Splitter.SplitByNothing(), null, null, ExtraValues.Ignore),
+				    #"Expanded Column1" = if Table.IsEmpty(#"Converted to table") then
+				        #table(
+				            {"fact_contract_update_id", "update_id", "contract_sk", "user_sk", "update_date", "content", "created_at"}, 
+				            {}
+				        )
+				    else 
+				        Table.ExpandRecordColumn(#"Converted to table", "Column1", 
+				            {"fact_contract_update_id", "update_id", "contract_sk", "user_sk", "update_date", "content", "created_at"}, 
+				            {"fact_contract_update_id", "update_id", "contract_sk", "user_sk", "update_date", "content", "created_at"}
+				        ),
+				    #"Changed column type" = Table.TransformColumnTypes(#"Expanded Column1", {
+				        {"fact_contract_update_id", Int64.Type}, {"update_id", type text}, {"contract_sk", Int64.Type}, 
+				        {"user_sk", Int64.Type}, {"update_date", type date}, {"content", type text}, {"created_at", type datetime}
+				    })
+				in
+				    #"Changed column type"
+				```
+
+	annotation PBI_ResultType = Table
+
